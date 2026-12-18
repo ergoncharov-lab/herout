@@ -1,0 +1,4707 @@
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 105px !important;
+}
+.card {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeIn 0.3s ease-out;
+}
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.card-header {
+    border-radius: 8px 8px 0 0 !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* Границы для всех таблиц */
+.table th,
+.table td {
+    border: 1px solid #dee2e6 !important;
+}
+.table th {
+    background-color: #f8f9fa;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    font-weight: 600;
+    color: #495057;
+}
+.table td {
+    font-size: 0.8rem;
+    vertical-align: middle;
+    padding: 0.5rem;
+}
+/* Итоговая строка */
+.total-row {
+    background-color: #e9ecef !important;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+.priority-high {
+    background-color: #dc3545;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    animation: priority-pulse 2.5s infinite ease-in-out;
+}
+.priority-normal {
+    background-color: #28a745;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.lying-cell,
+.lying-row {
+    background-color: #ffe6e6 !important;
+}
+.vehicle-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    margin-right: 4px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+.vehicle-badge:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s;
+}
+.vehicle-badge.selected {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.5);
+}
+.vehicle-12т {
+    background-color: #6c757d;
+    color: white;
+}
+.vehicle-15т {
+    background-color: #ffc107;
+    color: black;
+}
+.vehicle-18т {
+    background-color: #17a2b8;
+    color: white;
+}
+.vehicle-24т {
+    background-color: #28a745;
+    color: white;
+}
+.vehicle-20т {
+    background-color: #198754;
+    color: white;
+}
+.vehicle-ГАЗ {
+    background-color: #6c757d;
+    color: white;
+}
+.vehicle-ДФ {
+    background-color: #fd7e14;
+    color: white;
+}
+.vehicle-МАЗ {
+    background-color: #007bff;
+    color: white;
+}
+.vehicle-ОДАЗ {
+    background-color: #6610f2;
+    color: white;
+}
+.vehicle-пц {
+    background-color: #20c997;
+    color: white;
+}
+#resultMap {
+    height: 600px;
+    border-radius: 8px;
+    z-index: 1;
+    border: 2px solid #e9ecef;
+}
+/* Полноэкранный режим карты */
+#resultMap.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 9999;
+    border-radius: 0 !important;
+    background: #eee;
+    border: none !important;
+    right: 0;
+    bottom: 0;
+}
+.map-fullscreen-btn {
+    z-index: 10000;
+    position: relative;
+    background: white;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.plugin-instructions {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 10px 0;
+    font-size: 0.9em;
+}
+.plugin-code {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8em;
+    overflow-x: auto;
+    margin: 10px 0;
+}
+.modal {
+    display: none;
+}
+.modal.show {
+    display: block;
+}
+.tonnage-cell {
+    text-align: right;
+    font-weight: 600;
+    color: #28a745;
+    font-size: 0.7rem;
+}
+.map-link {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.map-link:hover {
+    color: #0056b3;
+    text-decoration: underline;
+    opacity: 0.8;
+}
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #dc3545;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right calc(0.375em + 0.1875rem) center;
+    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+}
+.route-marker {
+    z-index: 1000 !important;
+}
+/* Стили для чекбоксов слоев карты */
+.map-layers-control {
+    background: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-right: 10px;
+}
+.map-layers-control label {
+    margin-right: 15px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+.map-layers-control input[type="checkbox"] {
+    margin-right: 4px;
+    cursor: pointer;
+}
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.7rem;
+    }
+    .card-header h6 {
+        font-size: 0.85rem;
+    }
+    .navbar-brand {
+        font-size: 0.9rem;
+    }
+}
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+.bg-primary {
+    background-color: #007bff !important;
+}
+.bg-info {
+    background-color: #17a2b8 !important;
+}
+.bg-warning {
+    background-color: #ffc107 !important;
+}
+.bg-success {
+    background-color: #28a745 !important;
+}
+.bg-danger {
+    background-color: #dc3545 !important;
+}
+.bg-secondary {
+    background-color: #6c757d !important;
+}
+.bg-dark {
+    background-color: #343a40 !important;
+}
+.btn {
+    transition: all 0.2s;
+    font-weight: 500;
+}
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.d-flex.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+.flex-grow-1 {
+    flex-grow: 1;
+}
+.overflow-auto {
+    overflow: auto;
+}
+/* Приоритет транспорта в таблице заявок */
+.transport-priority-select {
+    width: 80px;
+    font-size: 0.7rem;
+    padding: 2px 4px;
+}
+/* Индикатор приоритета транспорта */
+.priority-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+.priority-indicator.high {
+    background-color: #ffc107;
+    box-shadow: 0 0 5px #ffc107;
+}
+.priority-indicator.normal {
+    background-color: #6c757d;
+}
+/* Остатки транспорта */
+.transport-remaining {
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+.transport-remaining.low {
+    color: #dc3545;
+    font-weight: 600;
+}
+/* Стили для импорта из Excel */
+#importStatus {
+    min-height: 20px;
+}
+#importStatus .alert {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+.badge.bg-success {
+    background-color: #28a745 !important;
+}
+/* Анимация для успешного импорта */
+@keyframes importSuccess {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+.import-success {
+    animation: importSuccess 0.3s ease-in-out;
+}
+/* Цветное выделение названий ферм в таблицах */
+.farm-name-cell {
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 100px;
+    font-size: 0.65rem;
+    white-space: nowrap;
+    margin-right: 4px;
+}
+/* Кнопки в одной строке */
+.import-buttons-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.import-buttons-row .btn {
+    white-space: nowrap;
+}
+/* Стили для редактирования заявок */
+.edit-input {
+    width: 100%;
+    min-width: 60px;
+    font-size: 0.75rem;
+    padding: 2px 4px;
+}
+.edit-select {
+    width: 100%;
+    min-width: 100px;
+    font-size: 0.7rem;
+    padding: 2px 4px;
+}
+/* Стили для полей лимитов */
+.limit-input {
+    font-size: 0.85rem;
+}
+.limit-input:focus {
+    border-color: #17a2b8;
+    box-shadow: 0 0 0 0.2rem rgba(23,162,184,.25);
+}
+/* Индикатор загрузки */
+#loadingOverlay {
+    backdrop-filter: blur(3px);
+}
+/* Анимация для уведомлений */
+.alert {
+    animation: slideIn 0.3s ease-out;
+}
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Улучшенные скроллбары для таблиц */
+.table-responsive {
+    scrollbar-width: thin;
+    scrollbar-color: #c1c1c1 #f1c1c1;
+    position: relative;
+    overflow-y: auto;
+}
+/* Выравнивание высоты карточек в первой строке */
+.row > [class*="col-"] {
+    display: flex;
+    flex-direction: column;
+}
+.row > [class*="col-"] > .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin-bottom: 0;
+}
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+/* Для карточки "Транспорт и дата" — чтобы таблица занимала оставшееся место */
+.card-body .table-responsive {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+/* Для карточки "Фермы и категории" — чтобы таблица занимала оставшееся место */
+.card-body .table-responsive:first-of-type {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    max-height: none !important;
+}
+/* Убираем лишние отступы между блоками внутри карточек */
+.card-body hr {
+    margin-top: auto;
+    margin-bottom: 0.5rem;
+}
+/* Для карточки "Неспланированные" — центрируем содержимое по вертикали */
+#unscheduledDetails {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    min-height: 150px;
+}
+/* Ограничиваем высоту таблицы ферм, чтобы не растягивала карточку */
+#farmsTableBody {
+    max-height: none;
+    overflow-y: visible;
+    display: table-row-group;
+    width: 100%;
+}
+/* Исправляем отображение таблицы при overflow */
+#farmsTableBody tr {
+    display: table-row;
+    width: 100%;
+    table-layout: fixed;
+}
+/* Чтобы карточки в первой строке были одной высоты */
+.row.mt-3:first-of-type .card,
+.row:first-of-type .card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+/* Таблице ферм даем фиксированную высоту и скролл */
+.farms-table-wrapper {
+    flex: 0 0 auto;
+    max-height: 200px;
+    overflow-y: auto;
+}
+/* Остальным элементам внутри карточки позволяем сжиматься */
+.card-body > :not(.farms-table-wrapper):not(hr):not(.alert) {
+    flex-shrink: 0;
+}
+/* Для карточки "Неспланированные" — чтобы не было пустоты */
+/* Стили для статуса согласования в таблице плана */
+#resultTable td:nth-child(23) {
+    text-align: center;
+    white-space: nowrap;
+}
+/* Стили для комментария */
+#resultTable td:nth-child(22) {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/* Стили для таблицы ферм */
+#farmsTableBody tr:hover {
+    background-color: rgba(0,0,0,0.02);
+}
+#farmsTableBody td {
+    border-bottom: 1px solid #dee2e6;
+    display: table-cell;
+    border: 1px solid #dee2e6 !important;
+}
+#farmsTableBody tr:last-child td {
+    border-bottom: none;
+}
+/* Стили для заголовка таблицы ферм */
+#farmsTableBody th {
+    position: sticky;
+    top: 0;
+    background-color: #e9ecef;
+    z-index: 10;
+}
+/* Стили для таблицы ферм */
+/* Принудительное отображение таблицы как таблицы */
+.farms-table-container table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+.farms-table-container th,
+.farms-table-container td {
+    border: 1px solid #dee2e6;
+    padding: 8px;
+    vertical-align: middle;
+}
+/* Стили для вертикального расположения карточек */
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+}
+.right-column .card {
+    margin-bottom: 0;
+}
+/* Стили для матрицы правил */
+.bg-orange {
+    background-color: #fd7e14 !important;
+    color: white;
+}
+.bg-dark-red {
+    background-color: #8b0000 !important;
+    color: white;
+}
+.matrix-table td,
+.matrix-table th {
+    text-align: center;
+    vertical-align: middle;
+    padding: 4px 6px !important;
+    white-space: nowrap;
+}
+.matrix-table .bg-success {
+    background-color: #28a745 !important;
+    color: white;
+}
+.matrix-table .bg-warning {
+    background-color: #ffc107 !important;
+    color: #212529;
+}
+.matrix-table .bg-danger {
+    background-color: #dc3545 !important;
+    color: white;
+}
+.matrix-table .bg-dark-red {
+    background-color: #8b0000 !important;
+}
+/* Стили для значков транспорта в таблице плана */
+/* Цвета для типов транспорта */
+/* Стили для панели ручного построения маршрута */
+#manualWaypointList::-webkit-scrollbar {
+    width: 6px;
+}
+#manualWaypointList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+#manualWaypointList::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+#manualWaypointList::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+#manualRouteInfo::-webkit-scrollbar {
+    width: 6px;
+}
+#manualRouteInfo::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+#manualRouteInfo::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+/* Стили для выпадающего списка в ручном построении маршрута */
+#manualFarmSelect optgroup {
+    font-weight: 600;
+    background-color: #f8f9fa;
+    color: #495057;
+}
+#manualFarmSelect option {
+    padding: 4px 8px;
+    margin: 2px 0;
+    border-radius: 4px;
+}
+#manualFarmSelect option:hover {
+    filter: brightness(0.95);
+    cursor: pointer;
+}
+/* Для WebKit браузеров - улучшенная стилизация */
+#manualFarmSelect {
+    font-size: 0.85rem;
+}
+#manualFarmSelect optgroup option {
+    padding-left: 16px;
+}
+/* Информационная панель для выбранной фермы */
+#manualFarmSelectInfo {
+    transition: all 0.2s ease;
+}
+#manualFarmSelectInfo:hover {
+    background-color: #e9ecef;
+}
+/* Стили для закрепленных карточек */
+.card.sticky-card {
+    position: sticky !important;
+    top: 56px;
+    /* Высота navbar */
+    z-index: 100;
+    background: #fff;
+    margin-bottom: 1rem;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 66px);
+}
+.sticky-card .card-header {
+    position: sticky;
+    top: 56px;
+    z-index: 102;
+    background: inherit;
+}
+/* Стили для закрепленной шапки таблицы */
+.table-wrapper {
+    position: relative;
+    overflow: auto;
+}
+.sticky-table .table-responsive thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 101 !important;
+    background-color: #f8f9fa !important;
+    box-shadow: 0 2px 2px -1px rgba(0,0,0,0.1);
+}
+/* Для случая, когда карточка закреплена */
+.sticky-card .table-responsive thead th {
+    top: 0;
+    background-color: #f8f9fa;
+    z-index: 10;
+}
+/* Кнопка закрепления */
+.pin-btn {
+    transition: all 0.2s ease;
+}
+.pin-btn.pinned {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+    border-color: #ffc107 !important;
+    transform: rotate(45deg);
+}
+.pin-btn:hover {
+    transform: scale(1.05);
+}
+/* Фиксация заголовков таблицы при прокрутке */
+.table-responsive thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f8f9fa;
+    z-index: 10;
+}
+/* Для закрепленной карточки */
+.sticky-card {
+    position: sticky;
+    top: 56px;
+    z-index: 100;
+}
+/* Анимация для кнопки */
+/* Закрепление карточек */
+.pin-btn.pinned i {
+    transform: rotate(45deg);
+    display: inline-block;
+}
+/* Фиксация заголовков - ТОЛЬКО ЭТО, как в форме заявок */
+#zayavkiTable thead th,
+#resultTable thead th,
+#summaryTable thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f8f9fa;
+    z-index: 10;
+}
+/* Закрепление карточек */
+/* Стили для таймлайна деталей рейса */
+.trip-details-row td {
+    background-color: #f8f9fa !important;
+    border-top: 2px solid #e9ecef;
+    padding: 16px !important;
+}
+/* Контейнер таймлайна - flex-wrap без прокрутки */
+.trip-details-row .d-flex {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+}
+/* Карточки этапов */
+.trip-details-row [style*="display: inline-flex"] {
+    transition: all 0.2s ease;
+}
+.trip-details-row [style*="display: inline-flex"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .trip-details-row [style*="display: inline-flex"] {
+        min-width: 85px !important;
+        padding: 6px 8px !important;
+    }
+    .trip-details-row [style*="display: inline-flex"] span {
+        font-size: 10px !important;
+    }
+}
+/* Стили для чипов таймлайна */
+/* Кнопка карты при наведении */
+.trip-details-row button[onclick*="showRouteOnModal"]:hover {
+    background: #0d6efd !important;
+    color: white !important;
+}
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .trip-details-row [style*="display: inline-flex"] {
+        padding: 3px 6px !important;
+        font-size: 9px !important;
+    }
+    .trip-details-row [style*="display: inline-flex"] span {
+        font-size: 9px !important;
+    }
+    .trip-details-row button[onclick*="showRouteOnModal"] {
+        padding: 3px 8px !important;
+        font-size: 10px !important;
+    }
+}
+/* ============================================= */
+/* ПОДСВЕТКА СТРОК ПРИ НАВЕДЕНИИ (ИСПРАВЛЕННАЯ)  */
+/* ============================================= */
+/* 1. Базовая подсветка: применяется ТОЛЬКО к ячейкам без своего фона */
+tbody tr:hover td:not([style*="background"]) {
+    background-color: #f2f4f8;
+    transition: background-color 0.15s ease;
+}
+/* 2. Лежачие животные: желтая подсветка (перебивает базовую) */
+tbody tr.lying-row:hover td:not([style*="background"]) {
+    background-color: #fff3cd !important;
+}
+/* 3. Сборные рейсы: голубая подсветка */
+tbody tr.collection-stop-row:hover td:not([style*="background"]) {
+    background-color: #c4cbd3 !important;
+}
+/* 3. Сборные рейсы: легкая заливка по умолчанию */
+tbody tr.collection-stop-row td:not([style*="background"]) {
+    background-color: #d5dae0 !important;
+    /* Сборные рейсы: заметная серая заливка */;
+}
+/* Сборные рейсы: подсветка при наведении */
+/* 4. Строки итогов и сводки (не меняют цвет) */
+.collection-summary-row:hover td,
+.total-row:hover td {
+    background-color: #e9ecef;
+}
+/* 5. Защита значков и меток (ТС, мойка, финиш, группа) */
+tbody tr:hover td .vehicle-badge,
+tbody tr:hover td .farm-name-cell,
+tbody tr:hover td .badge,
+tbody tr:hover td .btn {
+    position: relative;
+    z-index: 2;
+}
+/* ============================================= */
+/* 🎨 УЛУЧШЕНИЯ ТОЛЬКО НА CSS                    */
+/* ============================================= */
+/* 1️⃣ Чередующаяся заливка строк (зебра) */
+tbody tr:nth-child(even) {
+    background-color: #f8f9fa !important;
+}
+tbody tr:hover {
+    background-color: #e9ecef !important;
+}
+/* приоритет над зеброй */
+/* 2️⃣ Закрепление первого столбца (тип ТС/дата) при горизонтальном скролле */
+#resultTable th:first-child,
+#resultTable td:first-child,
+#zayavkiTable th:first-child,
+#zayavkiTable td:first-child {
+    position: sticky;
+    left: 0;
+    background-color: inherit;
+    z-index: 3;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.06);
+}
+/* Фикс фона при наведении для закрепленной колонки */
+#resultTableBody tr:hover td:first-child,
+#zayavkiTableBody tr:hover td:first-child {
+    background-color: #e9ecef !important;
+}
+/* 3️⃣ Пульсация для приоритетных заявок (привлекает внимание без JS) */
+@keyframes priority-pulse {
+    0%,
+100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 0 5px rgba(220, 53, 69, 0);
+    }
+}
+/* 4️⃣ Улучшенные состояния фокуса для полей ввода */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25) !important;
+    transition: all 0.2s ease;
+}
+/* 5️⃣ Плавное появление/исчезание бейджей и кнопок */
+.badge,
+.btn,
+.vehicle-badge,
+.map-link {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.btn:active,
+.vehicle-badge:active {
+    transform: scale(0.96);
+}
+/* 6️⃣ Оптимизация для печати (убирает мусор, сохраняет данные) */
+@media print {
+    .no-print,
+.btn,
+.collapse-btn,
+.pin-btn,
+.details-toggle-btn,
+.map-fullscreen-btn,
+#loadingOverlay,
+.alert-dismissible .btn-close {
+        display: none !important;
+    }
+    body {
+        background: white !important;
+        padding: 0;
+        color: #000;
+    }
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        break-inside: avoid;
+        margin-bottom: 1rem;
+    }
+    .table th,
+.table td {
+        border: 1px solid #999 !important;
+        padding: 4px 6px;
+        font-size: 9pt;
+    }
+    .table thead th {
+        position: static !important;
+        background: #f0f0f0 !important;
+    }
+    .vehicle-badge,
+.badge {
+        border: 1px solid #999 !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+}
+/* 7️⃣ Поддержка системной темной темы (если ОС в темном режиме) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-base: #121418;
+        --bg-card: #1e2126;
+        --border-soft: #333840;
+        --text-main: #e4e6eb;
+        --text-muted: #9ca3af;
+    }
+    body {
+        background: var(--bg-base);
+        color: var(--text-main);
+    }
+    .card {
+        background: var(--bg-card);
+        border-color: var(--border-soft);
+    }
+    .table th,
+.table td {
+        border-color: var(--border-soft) !important;
+        color: var(--text-main);
+    }
+    .table th {
+        background-color: #252930 !important;
+    }
+    tbody tr:nth-child(even) {
+        background-color: #1a1d22 !important;
+    }
+    input,
+select {
+        background: #252930;
+        color: var(--text-main);
+        border-color: #444;
+    }
+}
+/* ============================================= */
+/* 🗺️ СТИЛИ ДЛЯ КАРТЫ И ИНСТРУМЕНТОВ             */
+/* ============================================= */
+/* Полноэкранный режим карты */
+/* Кастомная кнопка Fullscreen */
+.leaflet-control-custom {
+    background: white !important;
+    border: 2px solid rgba(0,0,0,0.2) !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+}
+/* Панель слоев (сделать её аккуратной) */
+.leaflet-control-layers {
+    border-radius: 6px !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
+    border: none !important;
+}
+.leaflet-control-layers-toggle {
+    background-image: url(https://unpkg.com/leaflet@1.9.4/dist/images/layers.png) !important;
+    width: 36px !important;
+    height: 36px !important;
+    background-size: 26px 26px !important;
+    background-position: 5px 5px !important;
+    border-radius: 4px !important;
+}
+/* Линейка */
+.leaflet-ruler {
+    background: white !important;
+    border: 2px solid rgba(0,0,0,0.2) !important;
+    border-radius: 4px !important;
+}
+.leaflet-ruler a {
+    color: #333 !important;
+    font-size: 16px !important;
+}
+/* ============================================= */
+/* 🗺️ СТИЛИ ДЛЯ КАРТЫ, ЛЕГЕНДЫ И СЛОЁВ         */
+/* ============================================= */
+/* Кнопка слоёв (стандартная Leaflet, но подкрашена) */
+/* Легенда подразделений */
+.leaflet-control-legend {
+    background: white;
+    border: 2px solid rgba(0,0,0,0.15);
+    border-radius: 4px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+    min-width: 140px;
+    overflow: hidden;
+}
+.leaflet-control-legend .legend-toggle {
+    display: block;
+    text-align: center;
+    padding: 4px 8px;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid #eee;
+}
+.leaflet-control-legend .legend-toggle:hover {
+    background-color: #f8f9fa;
+}
+.leaflet-control-legend .legend-content {
+    padding: 8px 10px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #495057;
+}
+.leaflet-control-legend .legend-content h6 {
+    margin: 0 0 4px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+.leaflet-control-legend .legend-content div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.leaflet-control-legend .legend-content i {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+/* Подсказки полигонов */
+.subdiv-tooltip {
+    background: rgba(255,255,255,0.95);
+    color: #2c3e50 !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-weight: 600 !important;
+    font-size: 0.8em;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+/* Кнопка фильтра активных объектов на карте */
+.leaflet-control-active-farms {
+    background: white !important;
+    border: 2px solid rgba(0,0,0,0.2) !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.2) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.leaflet-control-active-farms a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    color: #333;
+    text-decoration: none;
+}
+.leaflet-control-active-filters a:hover {
+    background-color: #f0f0f0 !important;
+}
+.leaflet-control-active-farms.active {
+    background: #e8f5e9 !important;
+    border-color: #28a745 !important;
+}
+.leaflet-control-active-farms.active a {
+    color: #28a745;
+    font-weight: bold;
+}
+.map-fullscreen-btn a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+}
+/* Легенда карты */
+.info-legend {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    font-size: 0.85em;
+    line-height: 1.5;
+    max-width: 220px;
+}
+.info-legend h6 {
+    margin: 0 0 6px 0;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 4px;
+}
+.info-legend div {
+    display: flex;
+    align-items: center;
+    margin: 3px 0;
+}
+.info-legend i {
+    border-radius: 3px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+.info-legend .hidden {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+.info-legend .hidden.show {
+    max-height: 300px;
+}
+/* Убираем прокрутку внутри таблицы транспорта */
+#cardTransport .table-responsive {
+    overflow-y: auto;
+    max-height: none !important;
+    height: auto !important;
+}
+/* Уменьшаем отступы в ячейках для компактности */
+#cardTransport td,
+#cardTransport th {
+    padding: 0.4rem !important;
+    font-size: 0.85rem;
+}
+/* Задаем минимальную высоту карточки, чтобы она не сжималась */
+#cardTransport .card-body {
+    min-height: 600px;
+    /* Подберите число, если нужно чуть больше/меньше */
+    display: flex;
+    flex-direction: column;
+}
+/* ========================================= */
+/* 🔍 EXCEL-ПОДОБНЫЕ ФИЛЬТРЫ В ЗАГОЛОВКАХ   */
+/* ========================================= */
+.th-filter-btn {
+    cursor: pointer;
+    margin-left: 6px;
+    font-size: 0.85em;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    user-select: none;
+}
+.th-filter-btn:hover {
+    opacity: 1;
+}
+.excel-filter-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 2000;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    min-width: 180px;
+    max-height: 260px;
+    overflow-y: auto;
+    display: none;
+    padding: 6px 4px;
+}
+.excel-filter-dropdown.show {
+    display: block;
+}
+.filter-option {
+    padding: 5px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+}
+.filter-option:hover {
+    background-color: #f0f2f5;
+}
+.filter-option.active {
+    background-color: #e3f2fd;
+    font-weight: 500;
+    color: #0d6efd;
+}
+.filter-option.active::after {
+    content: '✓';
+}
+/* 🟣 Подсветка рейсов с несколькими техгруппами */
+.multi-group-row {
+    background-color: #f8f0ff !important;
+    border-left: 4px solid #9b59b6 !important;
+}
+.multi-group-row td {
+    font-weight: 500;
+    color: #4a235a;
+}
+/* Корректный ховер для таких строк */
+.multi-group-row:hover td:not([style*="background"]) {
+    background-color: #e8daef !important;
+}
+/* Плавная анимация контейнера графика */
+.chart-container {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), filter 0.25s ease;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.chart-container:hover {
+    transform: scale(1.025);
+    filter: brightness(1.08);
+}
+/* Анимация элементов легенды Chart.js */
+.chartjs-legend ul {
+    padding-left: 0;
+    margin: 0;
+}
+.chartjs-legend li {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px 4px;
+}
+.chartjs-legend li:hover {
+    transform: translateX(4px);
+    background-color: rgba(0,0,0,0.04);
+}
+/* ==============================================
+   ДИАГРАММА ГАНТА - РАСТЯГИВАЕМ НА ВСЮ ШИРИНУ
+   ============================================== */
+.gantt-container {
+    position: relative;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+    width: 100%;
+}
+/* Контейнер с прокруткой - занимает всю ширину */
+.gantt-scroll-wrapper {
+    overflow: auto;
+    max-height: 70vh;
+    scroll-behavior: smooth;
+    width: 100%;
+}
+/* Табличная структура - теперь НЕ фиксированная ширина */
+.gantt-table {
+    display: table;
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+/* Шкала времени - растягивается */
+.gantt-timeline {
+    position: sticky;
+    top: 0;
+    background: #f8f9fa;
+    z-index: 15;
+    height: 55px;
+    flex: 1;
+    min-width: auto;
+}
+/* Тело диаграммы - растягивается */
+.gantt-body {
+    width: 100%;
+}
+/* Контейнер для полос - занимает всю доступную ширину */
+.gantt-bars {
+    flex: 1;
+    position: relative;
+    min-width: auto;
+}
+/* Шкала времени - внутренний контейнер */
+#timelineLabels {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+/* Полосы Ганта - теперь relative width */
+.gantt-bar {
+    position: absolute;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+    z-index: 10;
+}
+.gantt-bar:hover {
+    transform: scaleY(1.02);
+    opacity: 0.95;
+    z-index: 5;
+    filter: brightness(1.02);
+}
+/* Тулкип */
+.gantt-tooltip {
+    position: fixed;
+    background: #2c3e50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: normal;
+    z-index: 1000;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+/* Строки таблицы */
+.gantt-row {
+    display: flex;
+    width: 100%;
+    border-bottom: 1px solid #e9ecef;
+}
+.gantt-row:hover .gantt-vehicle-cell {
+    background: #f8f9fa !important;
+}
+.gantt-row:hover .gantt-bars {
+    background: #f5f5f5 !important;
+}
+/* Шапка */
+.gantt-header-row {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #f8f9fa;
+    width: 100%;
+}
+/* Ячейка с ТС в шапке */
+.gantt-header-cell {
+    width: 160px;
+    min-width: 160px;
+    flex-shrink: 0;
+    position: sticky;
+    left: 0;
+    z-index: 30;
+    background: #f8f9fa;
+    font-weight: bold;
+    padding: 10px 8px;
+    border-right: 2px solid #dee2e6;
+}
+/* Ячейка с ТС в теле */
+.gantt-vehicle-cell {
+    width: 160px;
+    min-width: 160px;
+    flex-shrink: 0;
+    position: sticky;
+    left: 0;
+    background: white;
+    z-index: 10;
+    border-right: 1px solid #e9ecef;
+    padding: 8px;
+}
+/* Вертикальные линии */
+.gantt-vertical-line {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .gantt-header-cell,
+.gantt-vehicle-cell {
+        width: 120px;
+        min-width: 120px;
+    }
+    .gantt-bar span {
+        font-size: 7px !important;
+    }
+}
+/* Фоновые линии диаграммы Ганта */
+.gantt-bg-lines {
+    pointer-events: none;
+}
+/* Полосы должны быть поверх линий */
+/* Затемнение фона при наведении на строку */
+/* ==============================================
+   ФИКСИРОВАННАЯ ВЫСОТА КАРТОЧЕК НА ВКЛАДКЕ "ЗАЯВКИ"
+   ============================================== */
+/* Фиксируем высоту всех четырёх карточек в первой строке */
+#zayavki .row:first-child .card {
+    height: 750px !important;
+    min-height: 750px !important;
+    max-height: 750px !important;
+    display: flex;
+    flex-direction: column;
+}
+/* Тело карточек - скролл при необходимости */
+#zayavki .row:first-child .card-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+}
+/* Специально для формы "Фермы и категории" */
+#cardFarms .card-body {
+    padding: 0 !important;
+}
+/* Для компактной таблицы транспорта */
+/* Стили для колонок с пользовательской шириной */
+#zayavki .row:first-child [style*="width: 22%"],
+#zayavki .row:first-child [style*="width: 34%"] {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+/* Отступы между карточками */
+#zayavki .row:first-child {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+/* Для таблицы ферм */
+/* ==============================================
+   ВКЛАДКА 2: ПЛАН ПЕРЕВОЗОК
+   ============================================== */
+/* Форма "Неспланированные" */
+#cardUnscheduled {
+    height: auto;
+    min-height: 250px;
+}
+#cardUnscheduled .card-body {
+    padding: 0;
+}
+/* Форма "План перевозок" */
+#cardPlan {
+    height: auto;
+}
+#cardPlan .table-responsive {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+}
+/* Форма "Сводка по направлениям" */
+#cardSummary {
+    height: auto;
+}
+#cardSummary .table-responsive {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+}
+/* Для всех трёх карточек - растяжение по ширине */
+#plan .card {
+    width: 100%;
+    margin-bottom: 0;
+}
+#plan .card-body {
+    padding: 0;
+}
+/* Стили для таблиц */
+#resultTable th,
+#resultTable td,
+#summaryTable th,
+#summaryTable td {
+    white-space: nowrap;
+}
+/* Итоговые строки */
+/* ==============================================
+   ТАБЛИЦА "ПЛАН ПЕРЕВОЗОК" - МАКСИМАЛЬНО КОМПАКТНО
+   ============================================== */
+/* Контейнер таблицы - только горизонтальный скролл при необходимости */
+#resultTable {
+    width: auto;
+    min-width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+#resultTable td,
+#resultTable th {
+    vertical-align: middle;
+    padding: 6px 8px;
+    border: 1px solid #dee2e6;
+}
+/* ========================================== */
+/* СТОЛБЦЫ - МИНИМАЛЬНАЯ ШИРИНА ПО СОДЕРЖИМОМУ */
+/* ========================================== */
+/* День, Дата, Рейс, Загр., Приб., Выезд - очень узкие */
+#resultTable th:nth-child(1),
+#resultTable td:nth-child(1),
+ {
+}
+/* День */
+#resultTable th:nth-child(2),
+#resultTable td:nth-child(2),
+ {
+}
+/* Дата */
+#resultTable th:nth-child(5),
+#resultTable td:nth-child(5),
+ {
+}
+/* Рейс */
+#resultTable th:nth-child(6),
+#resultTable td:nth-child(6),
+ {
+}
+/* Загр. */
+#resultTable th:nth-child(11),
+#resultTable td:nth-child(11),
+ {
+}
+/* Приб. */
+#resultTable th:nth-child(14),
+#resultTable td:nth-child(14) {
+}
+/* Выезд */
+ {
+    width: auto;
+    white-space: normal;
+    text-align: right;
+    min-width: 100px;
+    max-width: 180px;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+/* Тип (марка ТС) - узкий */
+#resultTable th:nth-child(3),
+#resultTable td:nth-child(3) {
+    width: 1px;
+    white-space: nowrap;
+}
+/* Голов, Вес, км, км до след. - узкие, по центру */
+#resultTable th:nth-child(8),
+#resultTable td:nth-child(8),
+ {
+}
+/* Голов */
+#resultTable th:nth-child(9),
+#resultTable td:nth-child(9),
+ {
+}
+/* Вес */
+#resultTable th:nth-child(10),
+#resultTable td:nth-child(10),
+ {
+}
+/* км */
+#resultTable th:nth-child(16),
+#resultTable td:nth-child(16) {
+}
+/* км до след. */
+/* Тоннаж - УЗКИЙ (можно ужать максимально) */
+#resultTable th:nth-child(18),
+#resultTable td:nth-child(18) {
+    width: 1px;
+    white-space: nowrap;
+    text-align: right;
+    padding: 6px 4px;
+    font-size: 0.7rem;
+}
+/* Леж., Статус, Del - очень узкие */
+#resultTable th:nth-child(19),
+#resultTable td:nth-child(19),
+ {
+}
+/* Леж. */
+#resultTable th:nth-child(21),
+#resultTable td:nth-child(21),
+ {
+}
+/* Статус */
+#resultTable th:nth-child(22),
+#resultTable td:nth-child(22) {
+}
+/* Del */
+/* ========================================== */
+/* СТОЛБЦЫ С ПЕРЕНОСОМ ТОЛЬКО ПО ПРОБЕЛАМ     */
+/* ========================================== */
+/* Отправитель */
+#resultTable th:nth-child(4),
+#resultTable td:nth-child(4) {
+    width: auto;
+    min-width: 120px;
+    max-width: 180px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+}
+/* Группа (тех. группа) - может быть длинной */
+#resultTable th:nth-child(7),
+#resultTable td:nth-child(7) {
+    width: auto;
+    min-width: 90px;
+    max-width: 140px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+}
+/* Получатель */
+#resultTable th:nth-child(12),
+#resultTable td:nth-child(12) {
+    width: auto;
+    min-width: 120px;
+    max-width: 180px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+}
+/* Вид (тип перевозки) - перенос только по пробелам */
+#resultTable th:nth-child(13),
+#resultTable td:nth-child(13) {
+    width: auto;
+    min-width: 90px;
+    max-width: 130px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+}
+/* След.загр. (следующая загрузка) */
+#resultTable th:nth-child(15),
+#resultTable td:nth-child(15) {
+    width: auto;
+    min-width: 90px;
+    max-width: 140px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+}
+/* Подразделение */
+#resultTable th:nth-child(17),
+#resultTable td:nth-child(17) {
+    width: auto;
+    min-width: 90px;
+    max-width: 130px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+}
+/* Комментарий */
+#resultTable th:nth-child(20),
+#resultTable td:nth-child(20) {
+    width: auto;
+    min-width: 100px;
+    max-width: 180px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+    color: #666;
+    font-style: italic;
+}
+/* ========================================== */
+/* БЕЙДЖИ И ЗНАЧКИ В ТАБЛИЦЕ                 */
+/* ========================================== */
+/* Бейджи транспорта */
+/* Бейджи приоритетов */
+.badge {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    white-space: nowrap;
+}
+/* Названия ферм с группами */
+/* Тоннаж - компактное отображение */
+/* ========================================== */
+/* СВОДКА ПО НАПРАВЛЕНИЯМ                     */
+/* ========================================== */
+#summaryTable {
+    width: auto;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+#summaryTable td,
+#summaryTable th {
+    vertical-align: middle;
+    padding: 8px;
+    border: 1px solid #dee2e6;
+}
+/* Числовые столбцы сводки - узкие */
+#summaryTable th:nth-child(7),
+#summaryTable td:nth-child(7),
+ {
+}
+/* Ср. вес */
+#summaryTable th:nth-child(8),
+#summaryTable td:nth-child(8),
+ {
+}
+/* Кол-во голов */
+#summaryTable th:nth-child(9),
+#summaryTable td:nth-child(9),
+ {
+}
+/* Общий тоннаж */
+#summaryTable th:nth-child(10),
+#summaryTable td:nth-child(10) {
+}
+/* Дата отправки */
+/* Текстовые столбцы сводки - с переносом */
+#summaryTable th:nth-child(1),
+#summaryTable td:nth-child(1),
+ {
+}
+/* Вид перемещения */
+#summaryTable th:nth-child(2),
+#summaryTable td:nth-child(2),
+ {
+}
+/* Подразд-е отправитель */
+#summaryTable th:nth-child(3),
+#summaryTable td:nth-child(3),
+ {
+}
+/* Объект источник */
+#summaryTable th:nth-child(4),
+#summaryTable td:nth-child(4),
+ {
+}
+/* Объект получатель */
+#summaryTable th:nth-child(5),
+#summaryTable td:nth-child(5),
+ {
+}
+/* Подразд-е получатель */
+#summaryTable th:nth-child(6),
+#summaryTable td:nth-child(6) {
+}
+/* Группа животных */
+/* ==============================================
+   СТОЛБЕЦ "ТИП" - ВЕРТИКАЛЬНОЕ РАСПОЛОЖЕНИЕ
+   ============================================== */
+/* Ячейка столбца "Тип" */
+#resultTable td:nth-child(3) {
+    padding: 6px 4px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+/* Контейнер для содержимого - вертикальный flex */
+#resultTable td:nth-child(3) > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+}
+/* Бейдж транспорта (уже есть в CSS) */
+/* Бейджи типов рейсов - добавляем если ещё нет */
+.badge.bg-warning,
+.badge.bg-primary,
+.badge.bg-secondary,
+.badge.bg-info,
+.badge.bg-success {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+/* ==============================================
+   ВОССТАНОВЛЕНИЕ ОРИГИНАЛЬНЫХ СТИЛЕЙ БЕЙДЖЕЙ
+   ============================================== */
+/* Бейдж транспорта */
+#resultTable td:nth-child(3) span.vehicle-badge {
+    display: inline-block;
+    margin: 1px 2px;
+    white-space: nowrap;
+    width: auto !important;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-align: center !important;
+}
+/* Бейдж типа рейса */
+#resultTable td:nth-child(3) span.badge {
+    display: inline-block;
+    margin: 1px 1px;
+    white-space: nowrap;
+    width: auto !important;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-align: center !important;
+}
+/* А теперь делаем их вертикальными (каждый с новой строки) */
+#resultTable td:nth-child(3) span.vehicle-badge,
+#resultTable td:nth-child(3) span.badge {
+    display: block !important;
+    margin: 4px auto !important;
+    width: fit-content !important;
+}
+/* ==============================================
+   ОБЪЕДИНЕННАЯ ШАПКА С ВКЛАДКАМИ
+   ============================================== */
+/* Основной контейнер шапки - увеличенная высота */
+.navbar {
+    padding: 0 !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+}
+/* Стили для вкладок внутри шапки */
+.nav-tabs {
+    position: relative !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.nav-tabs .nav-item {
+    margin-bottom: 0 !important;
+}
+.nav-tabs .nav-link {
+    background: transparent !important;
+    border: none !important;
+    color: rgba(255,255,255,0.7) !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    padding: 12px 20px !important;
+    border-radius: 8px 8px 0 0 !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+}
+/* Эффект при наведении */
+.nav-tabs .nav-link:hover {
+    color: white !important;
+    background: rgba(255,255,255,0.1) !important;
+    transform: translateY(-2px) !important;
+}
+/* Активная вкладка */
+.nav-tabs .nav-link.active {
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%) !important;
+    color: white !important;
+    box-shadow: 0 -3px 0 0 #e94560, inset 0 1px 0 rgba(255,255,255,0.2) !important;
+}
+/* Иконки во вкладках */
+.nav-tabs .nav-link i {
+    margin-right: 6px !important;
+    font-size: 0.9rem !important;
+}
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .nav-tabs {
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        white-space: nowrap !important;
+    }
+    .nav-tabs .nav-link {
+        padding: 10px 14px !important;
+        font-size: 0.75rem !important;
+    }
+    .navbar .d-flex {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+}
+/* Анимация появления контента */
+.tab-pane {
+    animation: fadeInUp 0.3s ease-out !important;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Отступ для контента под фиксированной шапкой */
+/* ==============================================
+   ДИАГРАММА ЗАГРУЗКИ ОБЪЕКТОВ - СТИЛИ
+   ============================================== */
+/* Полосы операций */
+.object-chart-bar {
+    transition: transform 0.1s ease, opacity 0.1s ease;
+    cursor: pointer;
+}
+.object-chart-bar:hover {
+    transform: scaleY(1.02);
+    opacity: 0.95;
+    filter: brightness(1.02);
+    z-index: 10 !important;
+}
+/* Легенда */
+.object-chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+}
+/* Фоновые линии */
+.object-chart-bars {
+    position: relative;
+}
+.object-chart-vertical-line {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+/* ==============================================
+   ПЕРЕСЕКАЮЩИЕСЯ ОПЕРАЦИИ - ШТРИХОВКА
+   ============================================== */
+/* Полосы с пересечениями получают диагональную штриховку */
+.object-chart-bar-overlap {
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 8px,
+        rgba(0, 0, 0, 0.25) 8px,
+        rgba(0, 0, 0, 0.25) 16px
+    ) !important;
+}
+/* При наведении на пересекающуюся полосу - красная рамка */
+.object-chart-bar-overlap:hover {
+    border-color: #e74c3c !important;
+    border-width: 2px !important;
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.3) !important;
+    z-index: 10 !important;
+}
+/* Обычные полосы при наведении */
+/* Подсветка сдвинутого времени */
+td[style*="background-color: #fffbe6"] {
+    transition: background-color 0.2s ease;
+}
+.shifted-time-badge {
+    transition: all 0.2s ease;
+}
+.shifted-time-badge:hover {
+    transform: scale(1.02);
+    background-color: #ffe8a1 !important;
+}
+/* Альтернативная подсветка - жёлтая полоса слева */
+tr td:first-child {
+    transition: border-left 0.2s ease;
+}
+/* Стили для модального окна с маршрутом */
+#routeMapModal .modal-body {
+    padding: 0;
+}
+#routeMapModal .modal-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    border-bottom: 2px solid #e94560;
+}
+.route-map-marker {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.route-map-marker:hover {
+    transform: scale(1.1);
+    z-index: 1000;
+}
+.route-map-popup {
+    min-width: 200px;
+}
+.route-map-popup h6 {
+    margin: 0 0 5px 0;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 3px;
+}
+/* Анимация загрузки */
+@keyframes routePulse {
+    0% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+.route-line {
+    animation: routePulse 0.5s ease-out;
+    transition: opacity 0.3s ease;
+}
+/* 🔘 Кнопка полноэкранного режима (в стиле группы кнопок) */
+.btn-fullscreen {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    color: #495057;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+.btn-fullscreen:hover {
+    background: #f8f9fa;
+    border-color: #adb5bd;
+    color: #212529;
+}
+.btn-fullscreen i {
+    transition: transform 0.2s;
+}
+.card.fullscreen-mode .btn-fullscreen i {
+    transform: rotate(180deg);
+}
+/* 🖥️ Полноэкранный режим карточки */
+.card.fullscreen-mode {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 99999 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+/* 📦 Контент карточки: растягиваем на всю высоту */
+.card.fullscreen-mode .card-body {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden !important;
+    padding: 12px !important;
+    max-height: none !important;
+}
+/* 📊 Графики (Chart.js) */
+.card.fullscreen-mode canvas {
+    flex: 1 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: 100% !important;
+}
+/* 🚛 Диаграмма Ганта */
+.card.fullscreen-mode .gantt-table {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+}
+.card.fullscreen-mode .gantt-body {
+    flex: 1 !important;
+    overflow: auto !important;
+    max-height: none !important;
+}
+/* 🏭 Загрузка объектов */
+.card.fullscreen-mode .object-chart-container {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+}
+.card.fullscreen-mode .object-chart-scroll-wrapper {
+    flex: 1 !important;
+    overflow: auto !important;
+    max-height: none !important;
+    height: auto !important;
+}
+/* 📜 Легенда и футер не растягиваются, а занимают своё место */
+.card.fullscreen-mode .gantt-legend,
+.card.fullscreen-mode .object-chart-legend {
+    flex-shrink: 0 !important;
+    margin-top: 8px !important;
+}
+/* 🌟 Подсветка операций одного ТС при наведении */
+.object-chart-bar-highlight {
+    box-shadow: 0 0 0 2px #3498db, 0 0 12px rgba(52, 152, 219, 0.6) !important;
+    filter: brightness(1.15) saturate(1.2) !important;
+    z-index: 15 !important;
+    transition: all 0.2s ease;
+}
+/* Стили для searchable select */
+.searchable-select-wrapper {
+    position: relative;
+}
+.searchable-select-wrapper input[type="text"] {
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    transition: border-color 0.2s;
+}
+.searchable-select-wrapper input[type="text"]:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+/* Подсветка найденного текста */
+.highlight-match {
+    background-color: #fff3cd;
+    font-weight: 600;
+}
+/* Скрытые опции */
+.option-hidden {
+    display: none !important;
+}
+/* Индикатор количества результатов */
+.search-results-count {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-top: 4px;
+    text-align: right;
+}
+/* Стили для поиска в таблице ферм */
+#farmTableSearch {
+    transition: all 0.2s ease;
+}
+#farmTableSearch:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+}
+#farmTableSearchResults {
+    background: white;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1050;
+    animation: fadeInDown 0.2s ease-out;
+}
+.search-result-farm-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+}
+.search-result-farm-item:hover {
+    background-color: #f0f0f0;
+}
+.search-result-farm-item:last-child {
+    border-bottom: none;
+}
+.search-result-farm-name {
+    font-weight: bold;
+    font-size: 13px;
+    color: #333;
+}
+.search-result-farm-details {
+    font-size: 11px;
+    color: #666;
+    margin-top: 2px;
+}
+.search-result-farm-group {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-right: 8px;
+    color: white;
+    flex-shrink: 0;
+}
+/* Подсветка найденной строки */
+.farm-row-highlight {
+    background-color: #fff3cd !important;
+    animation: highlightFade 1s ease-out;
+    border-left: 4px solid #ffc107 !important;
+    transition: all 0.3s ease;
+    position: relative;
+}
+@keyframes highlightFade {
+    0% {
+        background-color: #ffc107;
+    }
+    100% {
+        background-color: #fff3cd;
+    }
+}
+/* Стили для поиска в таблице ферм */
+/* Подсветка найденной строки */
+@keyframes highlightFade {
+    0% {
+        background-color: #ffc107;
+    }
+    100% {
+        background-color: #fff3cd;
+    }
+}
+/* Анимация для результатов поиска */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Подсветка найденной строки - заливка всей строки */
+/* Эффект пульсации для подсвеченной строки */
+.farm-row-flash {
+    animation: flashPulse 0.8s ease-in-out 3;
+}
+@keyframes flashPulse {
+    0% {
+        background-color: #fff3cd;
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4);
+    }
+    50% {
+        background-color: #ffe69c;
+        box-shadow: 0 0 0 5px rgba(255, 193, 7, 0.2);
+    }
+    100% {
+        background-color: #fff3cd;
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+    }
+}
+/* Дополнительный эффект свечения для всей строки */
+.farm-row-highlight::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(255,193,7,0.1) 0%, rgba(255,193,7,0) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+/* Все ячейки в подсвеченной строке получают единый стиль */
+.farm-row-highlight td {
+    background-color: transparent !important;
+    position: relative;
+    z-index: 1;
+}
+/* Легкое затемнение при наведении на подсвеченную строку */
+.farm-row-highlight:hover {
+    background-color: #ffe69c !important;
+    transition: background-color 0.2s ease;
+}
+/* Альтернативный вариант с градиентной заливкой */
+.farm-row-highlight-gradient {
+    background: linear-gradient(90deg, #fff3cd 0%, #fff3cd 70%, #ffffff 100%) !important;
+}
+/* Анимация для уведомлений */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+/* Стили для поля поиска при успешном результате */
+#farmTableSearch.success-highlight {
+    border-color: #28a745 !important;
+    background-color: #f8fff8 !important;
+    transition: all 0.3s ease;
+}
+/* Стили для поля поиска при ошибке */
+#farmTableSearch.error-highlight {
+    border-color: #dc3545 !important;
+    background-color: #fff8f8 !important;
+    transition: all 0.3s ease;
+}
+/* Стили для уведомлений поиска */
+.search-notification {
+    z-index: 9999;
+    min-width: 250px;
+    text-align: center;
+}
+/* 📊 Компактная таблица статистики ТС */
+#cardVehicleStats {
+    max-height: 420px;
+}
+.vehicle-stats-table {
+    width: 100%;
+    border-collapse: collapse !important;
+    font-size: 0.8rem;
+    margin: 0;
+    border: 1px solid #dee2e6;
+}
+/* Шапка таблицы */
+.vehicle-stats-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+.vehicle-stats-table th {
+    padding: 8px 10px !important;
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%) !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    font-size: 0.75rem !important;
+    color: #495057 !important;
+    white-space: nowrap;
+    border: 1px solid #adb5bd !important;
+    border-bottom: 2px solid #adb5bd !important;
+}
+/* Ячейки тела */
+.vehicle-stats-table td {
+    padding: 7px 10px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    border: 1px solid #dee2e6 !important;
+    transition: background-color 0.2s ease;
+}
+/* Чередующиеся строки (зебра) */
+.vehicle-stats-table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+.vehicle-stats-table tbody tr:hover {
+    background-color: #e3f2fd !important;
+}
+/* Итоговая строка */
+.vehicle-stats-table .total-row {
+    background: linear-gradient(135deg, #e7f3ff 0%, #d0e7ff 100%) !important;
+    font-weight: 700;
+    border-top: 3px solid #0d6efd !important;
+}
+.vehicle-stats-table .total-row td {
+    padding: 9px 10px !important;
+    color: #0d6efd !important;
+    font-size: 0.85rem !important;
+    border-bottom: none !important;
+}
+/* Бейдж типа ТС */
+.vehicle-type-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: white;
+    min-width: 50px;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+/* Ячейки с числами */
+.stat-number {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+.stat-number.used {
+    color: #0d6efd;
+}
+.stat-number.free {
+    color: #28a745;
+}
+.stat-number.free.zero {
+    color: #dc3545;
+}
+.stat-number.heads {
+    color: #6f42c1;
+}
+.stat-number.tonnage {
+    color: #17a2b8;
+}
+/* Прогресс-бар использования */
+.util-bar {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 60px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+    border: 1px solid #dee2e6;
+}
+.util-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+.util-bar-fill.excellent {
+    background: linear-gradient(90deg, #28a745, #34ce57);
+}
+.util-bar-fill.good {
+    background: linear-gradient(90deg, #17a2b8, #36b8d1);
+}
+.util-bar-fill.medium {
+    background: linear-gradient(90deg, #ffc107, #ffce3a);
+}
+.util-bar-fill.low {
+    background: linear-gradient(90deg, #fd7e14, #ff9a3c);
+}
+.util-bar-fill.critical {
+    background: linear-gradient(90deg, #dc3545, #e4606d);
+}
+/* Пустое состояние */
+.vehicle-stats-empty {
+    text-align: center;
+    padding: 20px;
+    color: #6c757d;
+}
+/* Сводка сверху */
+.vehicle-stats-summary-top {
+    display: flex;
+    gap: 6px;
+    padding: 6px 8px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+}
+.vehicle-stats-summary-top .summary-chip {
+    flex: 1;
+    text-align: center;
+    padding: 4px 6px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.vehicle-stats-summary-top .summary-chip .value {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #0d6efd;
+    display: block;
+}
+.vehicle-stats-summary-top .summary-chip .label {
+    font-size: 0.62rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+/* ============================================== */
+/* СТИЛИ ДЛЯ ВКЛАДКИ ИНСТРУКЦИИ                  */
+/* ============================================== */
+/* Шаги инструкции */
+.step-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 12px !important;
+    border: 1px solid rgba(0,0,0,0.05) !important;
+}
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+}
+.step-number {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 auto 12px auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+/* Блоки этапов перевозки */
+.stage-card {
+    min-width: 100px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    background: white;
+    transition: transform 0.2s ease;
+}
+.stage-card:hover {
+    transform: scale(1.05);
+}
+.stage-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin: 0 auto 6px auto;
+}
+.stage-name {
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+.stage-time {
+    font-size: 0.7rem;
+    color: #6c757d;
+}
+.stage-desc {
+    font-size: 0.65rem;
+    color: #6c757d;
+    max-width: 90px;
+    margin: 0 auto;
+}
+.stage-arrow {
+    color: #adb5bd;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+/* Матрицы */
+/* Адаптив для инструкций */
+@media (max-width: 768px) {
+    .stage-card {
+        min-width: 70px;
+        padding: 4px;
+    }
+    .stage-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+    .stage-name {
+        font-size: 0.6rem;
+    }
+    .stage-time,
+.stage-desc {
+        font-size: 0.55rem;
+    }
+    .stage-arrow {
+        font-size: 0.8rem;
+    }
+    .d-flex.flex-wrap {
+        gap: 4px !important;
+    }
+    .step-card {
+        margin-bottom: 12px;
+    }
+}
+/* ============================================== */
+/* ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ ВКЛАДКИ ИНСТРУКЦИИ    */
+/* ============================================== */
+/* Карточки шагов */
+/* Матрицы */
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+    .step-card {
+        margin-bottom: 12px;
+    }
+    .matrix-table {
+        font-size: 0.6rem !important;
+    }
+    .matrix-table td,
+.matrix-table th {
+        padding: 2px 3px !important;
+    }
+}
+/* ============================================== */
+/* ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ ВКЛАДКИ ИНСТРУКЦИИ    */
+/* ============================================== */
+/* Карточки шагов */
+/* Матрицы */
+/* Таблица приоритетов */
+.priority-table tr:hover {
+    background-color: #f8f9fa !important;
+}
+.priority-table .table-danger {
+    background-color: #f8d7da !important;
+}
+.priority-table .table-warning {
+    background-color: #fff3cd !important;
+}
+.priority-table .table-info {
+    background-color: #d1ecf1 !important;
+}
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+    .step-card {
+        margin-bottom: 12px;
+    }
+    .matrix-table {
+        font-size: 0.55rem !important;
+    }
+    .matrix-table td,
+.matrix-table th {
+        padding: 2px 3px !important;
+    }
+    .priority-table {
+        font-size: 0.7rem !important;
+    }
+}
+/* Подсветка строк с незаполненными полями после импорта */
+.row-import-warning {
+    background-color: #fff8e1 !important;
+}
+.row-import-warning:hover {
+    background-color: #fff3cd !important;
+}
+.row-import-warning td {
+    border-bottom: 1px solid #ffc107 !important;
+}
+/* Подсветка незаполненных ячеек */
+#zayavkiTableBody td[style*="background-color: #ffe6e6"] {
+    transition: background-color 0.3s ease;
+    position: relative;
+}
+#zayavkiTableBody td[style*="background-color: #ffe6e6"]:hover {
+    background-color: #ffcccc !important;
+    border-left: 3px solid #c0392b !important;
+}
+/* Анимация для привлечения внимания */
+@keyframes blinkWarning {
+    0%,
+100% {
+        background-color: #ffe6e6;
+    }
+    50% {
+        background-color: #ffb3b3;
+    }
+}
+.empty-cell-critical {
+    animation: blinkWarning 1s ease 3;
+}
+/* Стиль для кнопки проверки */
+.btn-check-cells {
+    border-color: #ffc107;
+    color: #856404;
+}
+.btn-check-cells:hover {
+    background-color: #ffc107;
+    color: #212529;
+}
+/* Контейнер для сообщений валидации */
+.validation-errors-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 8px 0;
+}
+.validation-errors-container .table {
+    font-size: 0.75rem;
+}
+.validation-errors-container .table th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+/* Анимация для привлечения внимания к ошибкам */
+@keyframes shakeError {
+    0%,
+100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+.validation-errors-container .alert-danger {
+    animation: shakeError 0.5s ease 2;
+}
+/* Подсветка ячеек с ошибками - более яркая */
+#zayavkiTableBody td[style*="background-color: #ffe6e6"]::after {
+    content: "⚠️";
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    opacity: 0.7;
+}
+/* Кнопка "Рассчитать" при наличии ошибок */
+.btn-calculate-disabled {
+    opacity: 0.6;
+    cursor: not-allowed !important;
+}
+/* Стиль для строк с ошибками */
+tr.has-validation-error {
+    background-color: #fff5f5 !important;
+    border-left: 4px solid #dc3545 !important;
+}
+tr.has-validation-error:hover {
+    background-color: #ffe6e6 !important;
+}
+/* ============================================== */
+/* 🗺️ СТИЛИ ДЛЯ НОВОЙ КАРТЫ */
+/* ============================================== */
+/* Стили для панелей на карте */
+#mapLegend,
+#manualRoutePanel {
+    pointer-events: none;
+}
+#mapLegend > *,
+#manualRoutePanel > * {
+    pointer-events: auto;
+}
+.legend-toggle,
+.manual-toggle {
+    transition: all 0.2s ease;
+    user-select: none;
+}
+.legend-toggle:hover,
+.manual-toggle:hover {
+    background: rgba(255,255,255,1) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+}
+#legendContent,
+#manualContent {
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: slideIn 0.3s ease;
+}
+#legendContent::-webkit-scrollbar,
+#manualContent::-webkit-scrollbar,
+#manualWaypointList::-webkit-scrollbar {
+    width: 4px;
+}
+#legendContent::-webkit-scrollbar-track,
+#manualContent::-webkit-scrollbar-track,
+#manualWaypointList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+#legendContent::-webkit-scrollbar-thumb,
+#manualContent::-webkit-scrollbar-thumb,
+#manualWaypointList::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+#legendContent::-webkit-scrollbar-thumb:hover,
+#manualContent::-webkit-scrollbar-thumb:hover,
+#manualWaypointList::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+/* Кнопка показа маршрутов */
+#showRoutesBtn {
+    transition: all 0.2s ease;
+}
+#showRoutesBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 20px rgba(40, 167, 69, 0.4);
+}
+#showRoutesBtn:active {
+    transform: scale(0.95);
+}
+/* Маршруты на карте */
+.route-line:hover {
+    opacity: 1 !important;
+    filter: brightness(1.2);
+}
+.empty-route {
+    transition: opacity 0.3s ease;
+}
+.empty-route:hover {
+    opacity: 0.9 !important;
+}
+.wash-route {
+    transition: opacity 0.3s ease;
+}
+.wash-route:hover {
+    opacity: 0.9 !important;
+}
+/* Анимация появления панелей */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Стили для точек маршрута в ручном построении */
+.manual-waypoint-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    margin-bottom: 2px;
+    background: white;
+    border-radius: 4px;
+    border-left: 3px solid #3498db;
+    font-size: 11px;
+}
+.manual-waypoint-item:hover {
+    background: #f0f8ff;
+}
+.manual-waypoint-number {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: #3498db;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-right: 8px;
+}
+/* Адаптивность */
+@media (max-width: 768px) {
+    #mapLegend {
+        max-width: 200px;
+        bottom: 80px;
+        left: 5px;
+    }
+    #manualRoutePanel {
+        max-width: 240px;
+        top: 5px;
+        right: 5px;
+    }
+    #legendContent,
+#manualContent {
+        font-size: 10px;
+        padding: 8px 10px;
+        max-height: 300px;
+    }
+    #resultMap {
+        height: 60vh !important;
+        min-height: 350px !important;
+    }
+}
+/* ==============================================
+   🗺️ СТИЛИ КАРТЫ v2.0
+   ============================================== */
+/* Кнопки контролов */
+.map-ctrl-btn {
+    background: #fff;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+    margin-top: 5px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+.map-ctrl-btn:hover {
+    background: #f0f0f0;
+    transform: scale(1.05);
+}
+/* Панель фильтров маршрутов */
+.route-filter-panel {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    min-width: 180px;
+    font-size: 12px;
+    overflow: hidden;
+}
+.rf-header {
+    padding: 8px 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+.rf-arrow {
+    transition: transform 0.2s;
+    margin-left: auto;
+}
+.rf-collapsed .rf-arrow {
+    transform: rotate(-90deg);
+}
+.rf-collapsed .rf-body {
+    display: none;
+}
+.rf-body {
+    padding: 8px 12px;
+}
+.rf-body label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+    cursor: pointer;
+}
+.rf-line {
+    display: inline-block;
+    width: 20px;
+    height: 3px;
+    border-radius: 2px;
+}
+.rf-loaded {
+    background: #3498db;
+}
+.rf-empty {
+    background: #999;
+    border-top: 2px dashed #999;
+    height: 0;
+}
+.rf-wash {
+    background: #00BFFF;
+    border-top: 2px dashed #00BFFF;
+    height: 0;
+}
+.rf-dot {
+    width: 10px;
+    height: 10px;
+    background: #2ecc71;
+    border-radius: 50%;
+}
+.rf-vehicle {
+    font-size: 11px;
+    margin: 2px 0;
+}
+.route-filter-panel hr {
+    margin: 6px 0;
+    border: none;
+    border-top: 1px solid #eee;
+}
+/* Легенда */
+.map-legend {
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    max-width: 220px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+.map-legend h6 {
+    margin: 0 0 6px;
+    font-weight: 700;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 4px;
+}
+.legend-section {
+    margin-top: 6px;
+}
+.legend-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.legend-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+.legend-line {
+    width: 20px;
+    height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+.legend-dashed {
+    background: transparent !important;
+    border-top: 3px dashed;
+    height: 0;
+}
+/* Маркеры ферм */
+.farm-marker-icon {
+    background: none;
+    border: none;
+}
+.farm-marker-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.farm-marker-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+.farm-marker-label {
+    margin-top: 3px;
+    background: rgba(255,255,255,0.95);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid #ddd;
+    white-space: nowrap;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+/* Popup */
+.marker-popup h6 {
+    margin: 0;
+    font-size: 14px;
+}
+.popup-section {
+    margin-top: 8px;
+}
+.popup-list {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-top: 4px;
+}
+.popup-zayavka {
+    padding: 4px 6px;
+    margin: 3px 0;
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+/* Прогресс загрузки */
+#mapProgress {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    display: none;
+}
+.map-progress-bar {
+    width: 200px;
+    height: 6px;
+    background: #444;
+    border-radius: 3px;
+    margin-bottom: 4px;
+}
+.map-progress-fill {
+    height: 100%;
+    background: #2ecc71;
+    border-radius: 3px;
+    transition: width 0.3s;
+}
+/* Полноэкранный режим */
+/* Маркер мойки */
+.wash-marker {
+    background: none;
+    border: none;
+}
+/* ==============================================
+🔍 ПОДСВЕТКА МАТРИЦЫ ВМЕСТИМОСТИ
+============================================== */
+/* Подсветка заголовков при наведении */
+#capacityMatrixTable th.matrix-highlight-col {
+    background-color: #dc3545 !important;
+    color: white !important;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+#capacityMatrixTable th.matrix-highlight-row {
+    background-color: #dc3545 !important;
+    color: white !important;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+/* Подсветка ячейки под курсором */
+#capacityMatrixTable td.matrix-cell-active {
+    background-color: rgba(220, 53, 69, 0.15) !important;
+    outline: 2px solid #dc3545;
+    outline-offset: -2px;
+}
+/* Затемнение остальных ячеек для контраста */
+#capacityMatrixTable.hovering td:not(.matrix-cell-active) {
+    opacity: 0.5;
+    transition: opacity 0.15s ease;
+}
+#capacityMatrixTable.hovering th {
+    opacity: 0.5;
+    transition: opacity 0.15s ease;
+}
+#capacityMatrixTable.hovering th.matrix-highlight-col,
+#capacityMatrixTable.hovering th.matrix-highlight-row {
+    opacity: 1;
+}
+/* 🏭 Загрузка объектов: контейнер диаграммы тянется на весь экран */
+.card.fullscreen-mode #objectLoadChart {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+}
+.card.fullscreen-mode #objectLoadChart > .object-chart-container {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+.card.fullscreen-mode #objectLoadChart .object-chart-scroll-wrapper {
+    max-height: none !important;
+    height: 100% !important;
+}
+/* Разные техгруппы с одной фермы в одну машину — отдельные строки с пометкой */
+#resultTable tr.same-farm-load-row > td:not(.transport-type-cell) {
+    background-color: #fff8e1;
+}
+#resultTable tr.same-farm-load-row > td:first-child {
+    border-left: 4px solid #f59f00;
+}
+.transport-cost-input {
+    text-align: right;
+}
+/* ⚠️ Рейсы по фермам с «Исключением по био» — вся строка красным */
+#resultTable tbody tr.bio-exception-row > td {
+    background-color: #f5b7b1 !important;
+    color: #7a0010 !important;
+    border-color: #dc3545 !important;
+}
+/* ===== ЗАКРЕПЛЕНИЕ: шапка карточки + заголовок таблицы (финальные правила) ===== */
+.card.sticky-card > .card-header {
+    flex: 0 0 auto;
+    position: static;
+}
+.card.sticky-card > .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto !important;
+}
+.card.sticky-card .table-responsive-visible,
+.card.sticky-card .table-responsive {
+    overflow: visible !important;
+    max-height: none !important;
+}
+.card.sticky-card table thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5 !important;
+    background-color: #e9ecef !important;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.15);
+}
+/* Мульти-рейсы (одна машина, несколько заявок): светло-голубая заливка */
+tbody tr.multi-trip-row td:not([style*="background"]) {
+    background-color: #d6ecfa !important;
+}
+tbody tr.multi-trip-row:hover td:not([style*="background"]) {
+    background-color: #bfe0f5 !important;
+}
+/* ============================================= */
+/* УНИВЕРСАЛЬНАЯ ПОДСВЕТКА СТРОКИ ПРИ НАВЕДЕНИИ  */
+/* Затемнение поверх любого фона ячеек (в т.ч. с inline-цветом) — работает во всех таблицах */
+/* ============================================= */
+table:not(.matrix-table) tbody tr:hover > td,
+table:not(.matrix-table) tbody tr:hover > th {
+    box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.07);
+}
+/* Таблицы с закреплённым первым столбцом: сохраняем его собственную тень */
+#resultTable tbody tr:hover > td:first-child,
+#zayavkiTable tbody tr:hover > td:first-child {
+    box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.07), 2px 0 4px rgba(0, 0, 0, 0.06);
+}
+/* Форма «Транспорт»: строки окрашены по виду транспорта, при наведении — более тёмный тон */
+tr.transport-row > td {
+    background-color: var(--tr-bg) !important;
+}
+tr.transport-row:hover > td {
+    background-color: var(--tr-bg) !important;
+    box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.1);
+}
+@supports (background-color: color-mix(in srgb, red 50%, blue)) {
+    tr.transport-row:hover > td {
+        background-color: color-mix(in srgb, var(--tr-bg) 72%, var(--tr-accent)) !important;
+        box-shadow: none;
+    }
+}
+/* ==============================================
+🟢 ПОДСВЕТКА БИО-БЕЗОПАСНОСТИ В ТАБЛИЦАХ
+============================================== */
+.farm-group-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 700;
+    margin-left: 3px;
+    vertical-align: middle;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+/* Вертикальная полоска в ячейках "Откуда"/"Куда" в списке заявок */
+#zayavkiTable td.z-farm-cell,
+.z-farm-cell {
+    border-left: 2px solid var(--z-bio, #808080) !important;
+    box-shadow: inset 2px 0 0 0 var(--z-bio, #808080);
+    padding-left: 8px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+/* Контакты: подсветка строки по группе */
+.contacts-farm-cell {
+    transition: background-color 0.2s ease;
+}
+#contactsTableBody tr:hover .contacts-farm-cell {
+    filter: brightness(0.96);
+}
+/* Вертикальная полоска в ячейках "Откуда"/"Куда" в списке заявок */
+/* Бейдж группы биобезопасности */
+/* CRM: шапки карточек нейтральные; цвета ТС — в правилах .vehicle-* выше */
+.card-header.bg-primary,
+.card-header.bg-success,
+.card-header.bg-danger,
+.card-header.bg-warning,
+.card-header.bg-info,
+.card-header.bg-dark,
+.card-header.bg-secondary {
+    background: #f8f9fa !important;
+    color: #212529 !important;
+}
+/* HEROUT home / operational control center */
+.home-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 190px;
+    padding: 26px 30px;
+    border-radius: 10px;
+    background: linear-gradient(115deg,#14283b 0%,#1e3b50 55%,#145b50 100%);
+    color: #f8fafc;
+    box-shadow: 0 8px 24px rgba(15,35,55,.12);
+}
+.home-hero-copy,
+.home-hero-side {
+    position: relative;
+    z-index: 2;
+}
+.home-eyebrow,
+.home-kicker {
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .12em;
+    color: #718096;
+}
+.home-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #9fb7c8;
+}
+.home-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 4px rgba(52,211,153,.14);
+}
+.home-hero h1 {
+    font-size: clamp(24px,3vw,34px);
+    font-weight: 750;
+    letter-spacing: -.04em;
+    margin: 9px 0 6px;
+}
+.home-hero h1 span {
+    color: #6ee7b7;
+}
+.home-hero p {
+    max-width: 650px;
+    color: #c3d2df;
+    margin: 0 0 16px;
+    font-size: 13px;
+}
+.home-hero-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.home-hero-actions .btn {
+    font-size: 12px;
+    padding: 8px 13px;
+}
+.home-hero-side {
+    min-width: 190px;
+    padding: 15px 18px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 8px;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(8px);
+}
+.home-date-label {
+    font-size: 9px;
+    letter-spacing: .13em;
+    color: #9fb7c8;
+    font-weight: 700;
+}
+.home-date-value {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+.home-date-note {
+    font-size: 10px;
+    color: #b5c7d5;
+}
+.home-hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(110,231,183,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.orbit-one {
+    width: 310px;
+    height: 310px;
+    right: 8%;
+    top: -180px;
+}
+.orbit-two {
+    width: 440px;
+    height: 440px;
+    right: -4%;
+    top: -260px;
+}
+.home-section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 10px;
+}
+.home-section-head h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 3px 0 0;
+    letter-spacing: -.02em;
+}
+.home-section-head-spaced {
+    margin-top: 20px;
+}
+.home-section-caption {
+    font-size: 11px;
+    color: #84909d;
+}
+.home-kpi {
+    height: 100%;
+    min-height: 105px;
+    padding: 13px 15px;
+    background: #fff;
+    border: 1px solid #e1e6eb;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px rgba(20,40,60,.035);
+}
+.home-kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+.home-kpi-top i {
+    color: #94a3b8;
+    font-size: 14px;
+}
+.home-kpi-value {
+    font-size: 29px;
+    line-height: 1.15;
+    font-weight: 750;
+    letter-spacing: -.04em;
+    margin: 8px 0 3px;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+}
+.home-kpi-foot {
+    font-size: 10px;
+    color: #8994a1;
+}
+.home-panel {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #e1e6eb;
+    border-radius: 8px;
+    padding: 15px 16px;
+    box-shadow: 0 2px 7px rgba(20,40,60,.035);
+}
+.home-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.home-panel-head h3,
+.home-tip-panel h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 3px 0 0;
+    letter-spacing: -.02em;
+}
+.home-readiness-score {
+    font-size: 17px;
+    font-weight: 750;
+    color: #15803d;
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 4px 9px;
+}
+.home-readiness-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+.home-ready-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid #edf0f3;
+    border-radius: 6px;
+    background: #fbfcfd;
+}
+.home-ready-icon {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    font-size: 11px;
+}
+.home-ready-item.ok .home-ready-icon {
+    background: #dcfce7;
+    color: #15803d;
+}
+.home-ready-item.warn .home-ready-icon {
+    background: #fef3c7;
+    color: #a16207;
+}
+.home-ready-item.muted .home-ready-icon {
+    background: #eef2f6;
+    color: #64748b;
+}
+.home-ready-name {
+    font-size: 11px;
+    font-weight: 650;
+    color: #334155;
+}
+.home-ready-detail {
+    font-size: 9px;
+    color: #8793a1;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.home-panel-foot {
+    font-size: 10px;
+    color: #8a96a3;
+    border-top: 1px solid #edf0f3;
+    margin-top: 11px;
+    padding-top: 9px;
+}
+.home-alert-count {
+    display: grid;
+    place-items: center;
+    min-width: 25px;
+    height: 25px;
+    padding: 0 7px;
+    border-radius: 50px;
+    background: #fff1f2;
+    color: #be123c;
+    font-weight: 700;
+    font-size: 11px;
+}
+.home-alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.home-alert {
+    display: flex;
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: 6px;
+    background: #fff8eb;
+    border: 1px solid #fce7b4;
+}
+.home-alert.danger {
+    background: #fff1f2;
+    border-color: #fecdd3;
+}
+.home-alert.info {
+    background: #f1f7ff;
+    border-color: #dbeafe;
+}
+.home-alert i {
+    margin-top: 2px;
+    color: #b7791f;
+}
+.home-alert.danger i {
+    color: #be123c;
+}
+.home-alert.info i {
+    color: #2563eb;
+}
+.home-alert b {
+    display: block;
+    font-size: 11px;
+    color: #334155;
+}
+.home-alert span {
+    display: block;
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 2px;
+}
+.home-empty {
+    padding: 15px 8px;
+    color: #8a96a3;
+    text-align: center;
+    font-size: 11px;
+}
+.home-shortcut {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+    min-height: 116px;
+    padding: 13px 14px;
+    border: 1px solid #e1e6eb;
+    border-radius: 8px;
+    background: #fff;
+    text-align: left;
+    transition: border-color .15s,box-shadow .15s,transform .15s;
+}
+.home-shortcut:hover {
+    border-color: #a8c5e7;
+    box-shadow: 0 5px 15px rgba(30,60,90,.08);
+    transform: translateY(-1px);
+}
+.home-shortcut-icon {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+.home-shortcut-icon.blue {
+    background: #e7f0ff;
+    color: #2563eb;
+}
+.home-shortcut-icon.amber {
+    background: #fff4d6;
+    color: #b7791f;
+}
+.home-shortcut-icon.green {
+    background: #dcfce7;
+    color: #15803d;
+}
+.home-shortcut-icon.violet {
+    background: #f0eaff;
+    color: #7048b8;
+}
+.home-shortcut b {
+    font-size: 12px;
+    color: #263445;
+}
+.home-shortcut small {
+    font-size: 10px;
+    color: #84909d;
+    max-width: 90%;
+}
+.home-shortcut-arrow {
+    position: absolute;
+    right: 13px;
+    top: 15px;
+    color: #a5afba;
+    font-size: 10px;
+}
+.home-plan-summary {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px;
+}
+.home-plan-stat {
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 6px;
+}
+.home-plan-stat span {
+    display: block;
+    font-size: 10px;
+    color: #84909d;
+}
+.home-plan-stat b {
+    display: block;
+    font-size: 18px;
+    color: #263445;
+    margin-top: 3px;
+}
+.home-tip-panel {
+    background: linear-gradient(145deg,#f8fbff,#f4f8fc);
+}
+.home-tip-panel p {
+    font-size: 11px;
+    line-height: 1.55;
+    color: #64748b;
+    margin: 9px 0 12px;
+}
+@media(max-width:767px) {
+    .home-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+    }
+    .home-hero-side {
+        width: 100%;
+        min-width: 0;
+    }
+    .home-readiness-list {
+        grid-template-columns: 1fr;
+    }
+    .home-plan-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+    .home-section-head {
+        align-items: flex-start;
+    }
+    .home-section-caption {
+        display: none;
+    }
+}
+/* HEROUT: photographic background and glass panels for the Home dashboard only */
+#home.tab-pane {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100vh - 90px);
+    padding: 10px 12px 24px !important;
+    border-radius: 14px;
+    color: #f8fafc;
+    background: transparent !important;
+}
+#home.tab-pane::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background-image: linear-gradient(115deg, rgba(5,14,24,.24), rgba(5,14,24,.14) 52%, rgba(5,14,24,.22)), url("herout-background.jpg") !important;
+    background-position: center 54% !important;
+    background-size: cover !important;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: saturate(.88) !important;
+}
+#home .home-hero {
+    background: rgba(48, 58, 69, .78) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    box-shadow: 0 14px 34px rgba(3,12,22,.28) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    border-color: rgba(255,255,255,.34) !important;
+    min-height: 164px !important;
+    padding: 25px 28px !important;
+    margin-bottom: 14px !important;
+    border-radius: 18px !important;
+}
+#home .home-hero-side,
+#home .home-kpi,
+#home .home-panel,
+#home .home-shortcut {
+    background: rgba(12,25,39,.22) !important;
+    border: 1px solid rgba(255,255,255,.34) !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+}
+#home .home-kpi-top,
+#home .home-kpi-top i,
+#home .home-kpi-value,
+#home .home-kpi-foot,
+#home .home-panel-head h3,
+#home .home-tip-panel h3,
+#home .home-section-head h2,
+#home .home-section-caption,
+#home .home-kicker,
+#home .home-panel-foot,
+#home .home-ready-name,
+#home .home-ready-detail,
+#home .home-alert b,
+#home .home-alert span,
+#home .home-plan-stat span,
+#home .home-plan-stat b,
+#home .home-tip-panel p,
+#home .home-empty,
+#home .home-shortcut b,
+#home .home-shortcut small,
+#home .home-shortcut-arrow {
+    color: rgba(255,255,255,.94) !important;
+}
+#home .home-kicker,
+#home .home-section-caption,
+#home .home-kpi-foot,
+#home .home-ready-detail,
+#home .home-panel-foot,
+#home .home-plan-stat span,
+#home .home-shortcut small {
+    color: rgba(235,243,250,.76) !important;
+}
+#home .home-readiness-score {
+    background: rgba(16,185,129,.20) !important;
+    color: #86efac !important;
+    border-color: rgba(134,239,172,.38) !important;
+}
+#home .home-ready-item,
+#home .home-plan-stat {
+    background: rgba(255,255,255,.10) !important;
+    border-color: rgba(255,255,255,.14) !important;
+}
+#home .home-alert,
+#home .home-alert.danger,
+#home .home-alert.info {
+    background: rgba(255,255,255,.10) !important;
+    border-color: rgba(255,255,255,.18) !important;
+}
+#home .home-alert-count {
+    background: #f59e0b !important;
+    color: #172638 !important;
+    border-radius: 8px !important;
+    min-width: 27px !important;
+    height: 27px !important;
+}
+#home .home-shortcut:hover {
+    background: rgba(105, 120, 135, .92) !important;
+    border-color: rgba(147,197,253,.65) !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,.25) !important;
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+#home .home-section-head .btn-outline-secondary,
+#home .home-panel .btn-outline-secondary {
+    color: #fff !important;
+    border-color: rgba(255,255,255,.25) !important;
+    background: #29435d !important;
+}
+#home .home-section-head .btn-outline-secondary:hover,
+#home .home-panel .btn-outline-secondary:hover {
+    background: rgba(255,255,255,.20) !important;
+}
+#home .home-tip-panel {
+    background: linear-gradient(145deg,#1b3b58,#172f49) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+}
+@media (max-width: 767px) {
+    #home.tab-pane {
+        padding: 5px 4px 16px;
+    }
+    #home.tab-pane::before {
+        background-attachment: scroll;
+        background-position: 58% center;
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+    #home .home-kpi,
+#home .home-panel,
+#home .home-shortcut,
+#home .home-hero-side {
+        background: rgba(12,25,39,.90) !important;
+        backdrop-filter: none;
+    }
+}
+/* HEROUT glass v2: substantially clearer photo background */
+#home .home-ready-item,
+#home .home-plan-stat,
+#home .home-alert,
+#home .home-alert.danger,
+#home .home-alert.info {
+    background: rgba(43, 53, 64, .76) !important;
+    border-color: rgba(255,255,255,.22) !important;
+    border: 1px solid rgba(240,245,250,.20) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+#home .home-kpi-value,
+#home .home-panel-head h3,
+#home .home-tip-panel h3,
+#home .home-section-head h2,
+#home .home-ready-name,
+#home .home-alert b,
+#home .home-plan-stat b,
+#home .home-shortcut b {
+    text-shadow: 0 1px 3px rgba(0,0,0,.42);
+}
+@media (prefers-reduced-transparency: reduce) {
+    #home .home-kpi,
+#home .home-panel,
+#home .home-shortcut,
+#home .home-hero-side {
+        background: rgba(12,25,39,.30) !important;
+        backdrop-filter: blur(2px) !important;
+    }
+}
+/* HEROUT HOME v3 — layered glass, compact cards, solid navigation */
+.app-topbar {
+    background: rgba(15, 29, 46, .98) !important;
+    border-bottom: 1px solid rgba(255,255,255,.10) !important;
+    box-shadow: 0 4px 18px rgba(0,0,0,.24) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+.app-sidebar {
+    background: rgba(17, 31, 48, .98) !important;
+    border-right: 1px solid rgba(255,255,255,.09) !important;
+    box-shadow: 5px 0 22px rgba(0,0,0,.18) !important;
+}
+.sidebar-brand {
+    background: rgba(11,23,38,.98) !important;
+}
+.sidebar-nav .nav-link.active {
+    background: linear-gradient(90deg,#1764bd,#174c89) !important;
+}
+/* Hero is a large transparent canvas, not a heavy card */
+#home .home-hero h1 {
+    font-size: clamp(25px,2.6vw,34px) !important;
+    letter-spacing: -.035em !important;
+}
+#home .home-hero p {
+    max-width: 590px;
+    font-size: 13px !important;
+    color: #d7e2ed !important;
+}
+#home .home-hero-side {
+    min-width: 170px !important;
+    padding: 14px 18px !important;
+    border-radius: 14px !important;
+    background: rgba(55, 65, 76, .90) !important;
+    border: 1px solid rgba(255,255,255,.16) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,.18) !important;
+}
+#home .home-section-head {
+    margin: 12px 2px 11px !important;
+    align-items: center !important;
+    max-width: 100%;
+}
+#home .home-section-head-spaced {
+    margin-top: 15px !important;
+}
+#home .home-section-head h2 {
+    font-size: 19px !important;
+    font-weight: 750 !important;
+    color: #fff !important;
+}
+#home .home-kicker {
+    color: #9fb6ca !important;
+    font-size: 9px !important;
+    letter-spacing: .15em !important;
+}
+/* KPI cards: medium opacity, compact proportions */
+#home .home-kpi {
+    min-height: 112px !important;
+    padding: 14px 16px !important;
+    border-radius: 15px !important;
+    background: rgba(91, 101, 111, .80) !important;
+    border: 1px solid rgba(255,255,255,.15) !important;
+    box-shadow: 0 9px 24px rgba(2,10,20,.23) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    transition: transform .18s ease,box-shadow .18s ease;
+    height: 100% !important;
+}
+#home .home-kpi-value {
+    font-size: 31px !important;
+    margin: 7px 0 2px !important;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    line-height: 1.05 !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    letter-spacing: -.04em !important;
+}
+#home .home-kpi-top {
+    font-size: 11px !important;
+    grid-column: 1;
+    grid-row: 1;
+    color: #c8d5e2 !important;
+    font-weight: 650 !important;
+}
+#home .home-kpi-foot {
+    font-size: 10px !important;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    color: #aebfd0 !important;
+    margin-top: 5px;
+}
+/* Large work areas remain more transparent */
+#home .home-panel {
+    padding: 17px 18px !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg,rgba(15,34,53,.97),rgba(21,43,64,.96)) !important;
+    border: 1px solid rgba(255,255,255,.16) !important;
+    box-shadow: 0 10px 26px rgba(2,10,20,.24) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    height: 100%;
+}
+#home .home-panel-head {
+    margin-bottom: 13px !important;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,.11);
+}
+#home .home-panel-head h3,
+#home .home-tip-panel h3 {
+    font-size: 14px !important;
+}
+#home .home-readiness-list {
+    gap: 8px !important;
+    grid-template-columns: repeat(2,minmax(190px,1fr)) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+}
+/* Small information tiles have a denser fill for legibility */
+#home .home-ready-item {
+    padding: 9px 10px !important;
+    min-height: 52px;
+    gap: 9px !important;
+    background: #203a53 !important;
+    border: 1px solid rgba(255,255,255,.09) !important;
+    border-radius: 10px !important;
+}
+#home .home-ready-icon {
+    width: 29px !important;
+    height: 29px !important;
+    flex-basis: 29px !important;
+    border-radius: 9px !important;
+    font-size: 12px !important;
+}
+#home .home-ready-name,
+#home .home-alert b {
+    font-size: 10.5px !important;
+}
+#home .home-ready-detail,
+#home .home-alert span {
+    font-size: 9px !important;
+}
+#home .home-alert {
+    padding: 8px 9px !important;
+}
+#home .home-plan-stat {
+    padding: 13px 12px !important;
+    background: #203a53 !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    border-radius: 11px !important;
+}
+#home .home-plan-stat b {
+    font-size: 21px !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+}
+#home .home-panel-foot {
+    margin-top: 8px !important;
+    padding-top: 7px !important;
+    color: #9fb1c3 !important;
+    border-color: rgba(255,255,255,.12) !important;
+}
+/* Quick links are compact solid-glass tiles with clear hierarchy */
+#home .home-shortcut {
+    min-height: 104px !important;
+    padding: 13px 15px !important;
+    gap: 5px !important;
+    border-radius: 13px !important;
+    background: linear-gradient(135deg,#234a78,#1b3a60) !important;
+    border: 1px solid rgba(255,255,255,.17) !important;
+    box-shadow: 0 8px 20px rgba(2,10,20,.22) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+#home .home-shortcut-icon {
+    width: 31px !important;
+    height: 31px !important;
+    margin-bottom: 1px !important;
+    border-radius: 9px !important;
+    background: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+}
+#home .home-shortcut b {
+    font-size: 12px !important;
+    color: #fff !important;
+    font-weight: 750 !important;
+}
+#home .home-shortcut small {
+    font-size: 10px !important;
+    color: rgba(255,255,255,.82) !important;
+}
+/* Contrast for text over the photo */
+#home .home-hero h1,
+#home .home-hero p,
+#home .home-section-head h2,
+#home .home-panel-head h3,
+#home .home-kpi-value,
+#home .home-kpi-top,
+#home .home-ready-name,
+#home .home-alert b,
+#home .home-plan-stat b,
+#home .home-shortcut b,
+#home .home-tip-panel h3,
+#home .home-tip-panel p {
+    color: #ffffff !important;
+    text-shadow: none !important;
+}
+#home .home-kpi-foot,
+#home .home-ready-detail,
+#home .home-alert span,
+#home .home-plan-stat span,
+#home .home-shortcut small,
+#home .home-section-caption,
+#home .home-panel-foot {
+    color: rgba(239,246,255,.82) !important;
+}
+@media (max-width: 767px) {
+    #home.tab-pane {
+        padding: 6px 4px 16px !important;
+    }
+    #home .home-hero {
+        padding: 17px !important;
+        min-height: 0 !important;
+    }
+    #home .home-hero-side {
+        width: 100%;
+    }
+    #home .home-panel {
+        padding: 11px !important;
+    }
+    #home .home-shortcut {
+        min-height: 88px !important;
+    }
+    #home.tab-pane::before {
+        background-attachment: scroll;
+        background-position: 60% center !important;
+    }
+}
+/* HEROUT HOME v4 — readability-first glass panels */
+/* Photo remains visible in the open spaces; information surfaces are intentionally solid. */
+/* Keep global navigation fully legible */
+.app-topbar,
+.app-sidebar,
+.sidebar-brand {
+    background: #101e30 !important;
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+/* The hero is the only broad translucent surface */
+/* KPI cards: dense enough for effortless reading */
+/* Main panels: near-opaque navy, photo visible around their edges */
+/* Nested data rows and alerts: solid surfaces, clear separation */
+/* Strong, calm text contrast; avoid relying on shadows over busy imagery */
+#home .home-kpi-foot,
+#home .home-ready-detail,
+#home .home-alert span,
+#home .home-plan-stat span,
+#home .home-shortcut small,
+#home .home-section-caption,
+#home .home-panel-foot,
+#home .home-kicker {
+    color: #d5e0ec !important;
+    text-shadow: none !important;
+}
+/* HEROUT home dashboard redesign — visual hierarchy inspired by the approved mockup */
+#home {
+    --home-ink: #f7fbff;
+    --home-muted: #c2cfdd;
+    --home-surface: #14283d;
+    --home-surface-2: #1b344c;
+    --home-line: rgba(255,255,255,.14);
+}
+#home .home-kpi-grid {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+#home .home-kpi:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15px;
+    bottom: 15px;
+    width: 4px;
+    border-radius: 0 5px 5px 0;
+    background: #60a5fa;
+}
+#home .home-kpi:nth-child(2):before {
+    background: #34d399;
+}
+#home .home-kpi:nth-child(3):before {
+    background: #f59e0b;
+}
+#home .home-kpi:nth-child(4):before {
+    background: #a78bfa;
+}
+#home .home-kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 13px 28px rgba(2,10,20,.3) !important;
+}
+#home .home-kpi-top i {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 23px !important;
+    color: #60a5fa !important;
+}
+#home .home-kpi:nth-child(2) .home-kpi-top i {
+    color: #34d399 !important;
+}
+#home .home-kpi:nth-child(3) .home-kpi-top i {
+    color: #fbbf24 !important;
+}
+#home .home-kpi:nth-child(4) .home-kpi-top i {
+    color: #a78bfa !important;
+}
+#home .home-panel-head h3,
+#home .home-tip-panel h3 {
+    font-size: 15px !important;
+    font-weight: 750 !important;
+    color: #fff !important;
+}
+#home .home-ready-name {
+    font-size: 11px !important;
+    color: #f1f6fb !important;
+    font-weight: 700 !important;
+}
+#home .home-ready-detail {
+    font-size: 9px !important;
+    color: #b7c7d6 !important;
+}
+#home .home-alert-list {
+    gap: 8px !important;
+}
+#home .home-alert,
+#home .home-alert.danger,
+#home .home-alert.info {
+    padding: 11px 12px !important;
+    border-radius: 10px !important;
+    background: #263b50 !important;
+    border: 1px solid rgba(255,255,255,.1) !important;
+}
+#home .home-alert.danger {
+    background: rgba(100, 57, 62, .86) !important;
+    border-color: rgba(251,113,133,.28) !important;
+}
+#home .home-alert.info {
+    background: rgba(54, 78, 99, .84) !important;
+    border-color: rgba(96,165,250,.25) !important;
+}
+#home .home-alert b {
+    font-size: 11px !important;
+    color: #f5f8fc !important;
+}
+#home .home-alert span {
+    font-size: 10px !important;
+    color: #c0cedb !important;
+}
+#home .home-shortcuts {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+#home .home-shortcut:nth-child(2) {
+    background: linear-gradient(135deg,#16734f,#12583f) !important;
+}
+#home .home-shortcut:nth-child(3) {
+    background: linear-gradient(135deg,#b95b16,#8f4315) !important;
+}
+#home .home-shortcut:nth-child(4) {
+    background: linear-gradient(135deg,#7040a5,#4f2c7b) !important;
+}
+#home .home-plan-summary {
+    gap: 10px !important;
+}
+#home .home-plan-stat span {
+    font-size: 10px !important;
+    color: #b7c7d6 !important;
+}
+#home .home-tip-panel p {
+    color: #c4d2df !important;
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+}
+#home .home-section-caption {
+    color: #b8c8d7 !important;
+}
+#home .home-section-head .btn-outline-secondary,
+#home .home-panel .btn-outline-secondary {
+    color: #edf5fc !important;
+    background: #29445e !important;
+    border-color: rgba(255,255,255,.16) !important;
+    border-radius: 8px !important;
+}
+@media(max-width:767px) {
+    #home .home-readiness-list {
+        grid-template-columns: 1fr !important;
+    }
+    #home .home-kpi {
+        min-height: 112px !important;
+        padding: 13px !important;
+    }
+    #home .home-kpi-value {
+        font-size: 26px !important;
+    }
+    #home .home-panel {
+        padding: 13px !important;
+    }
+    #home .home-shortcut {
+        min-height: 96px !important;
+    }
+}
+/* HEROUT home: restrained translucent graphite cards, sized closer to their content */
+#home .home-hero,
+#home .home-hero-side,
+#home .home-panel,
+#home .home-tip-panel,
+#home .home-kpi,
+#home .home-shortcut {
+    background: rgba(82, 91, 101, .78) !important;
+    border: 1px solid rgba(235, 241, 247, .30) !important;
+    box-shadow: 0 8px 22px rgba(5, 12, 20, .22) !important;
+    backdrop-filter: blur(9px) saturate(115%) !important;
+    -webkit-backdrop-filter: blur(9px) saturate(115%) !important;
+}
+#home .home-panel,
+#home .home-tip-panel {
+    background: rgba(83, 92, 102, .78) !important;
+}
+#home .home-shortcut,
+#home .home-shortcut:nth-child(2),
+#home .home-shortcut:nth-child(3),
+#home .home-shortcut:nth-child(4) {
+    background: rgba(77, 91, 105, .82) !important;
+    min-height: 94px !important;
+}
+#home .home-ready-name,
+#home .home-alert b,
+#home .home-plan-stat b,
+#home .home-kpi-value,
+#home .home-shortcut b,
+#home .home-panel-head h3,
+#home .home-tip-panel h3,
+#home .home-hero h1 {
+    color: #fff !important;
+}
+#home .home-kpi-foot,
+#home .home-ready-detail,
+#home .home-alert span,
+#home .home-plan-stat span,
+#home .home-shortcut small,
+#home .home-tip-panel p,
+#home .home-hero p {
+    color: rgba(247,249,252,.86) !important;
+}
+/* KPI and shortcut tiles follow their content rather than stretching across the whole row */
+#home .home-kpi-grid > [class*="col-"] {
+    flex: 0 1 238px !important;
+    width: 238px !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+#home .home-shortcuts > [class*="col-"] {
+    flex: 0 1 225px !important;
+    width: 225px !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+@media(max-width:575px) {
+    #home .home-kpi-grid > [class*="col-"],
+#home .home-shortcuts > [class*="col-"] {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+    }
+    #home .home-readiness-list {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* HEROUT: compact date/save badges and narrower readiness tiles */
+#home .home-date-value {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+#home .home-save-pill {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    color: #e7eef5;
+    background: rgba(255,255,255,.075);
+    border: 1px solid rgba(255,255,255,.13);
+    font-size: 10px;
+    line-height: 1.35;
+}
+#home .home-save-pill i {
+    color: #9bd6b4;
+}
+#home .home-save-pill span {
+    color: #b9c8d5;
+}
+#home .home-save-pill b {
+    color: #fff;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+#home .home-readiness-list .home-ready-item {
+    flex: 0 1 255px !important;
+    width: 255px !important;
+    max-width: 100% !important;
+}
+@media(max-width:575px) {
+    #home .home-readiness-list .home-ready-item {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+    }
+}
+#resultTable tbody tr.collection-stop-row > td.transport-type-cell {
+    /* не перекрывать цвет вида перевозки серой заливкой сборного */
+  background-color: inherit;
+}
+#resultTable tbody tr.same-farm-load-row > td {
+    background-color: #fff8e1 !important;
+}
+#resultTable tbody tr.same-farm-load-row > td.transport-type-cell {
+}
+#resultTable tbody tr.same-farm-load-row > td:first-child {
+    border-left: 4px solid #f59f00;
+}
+/* ==============================================
+   ВКЛАДКА «МАТРИЦА» — закрепленная форма и читаемая таблица
+   ============================================== */
+#matrix .mx-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: end;
+    margin-bottom: 0;
+}
+#matrix .mx-bar label {
+    display: block;
+    margin-bottom: 2px;
+    color: #6c757d;
+    font-size: 0.72rem;
+}
+#matrix #mxCount {
+    padding: 2px 4px 5px;
+}
+#matrix #mxInfo {
+    min-height: 28px;
+    padding: 5px 10px;
+    margin-bottom: 7px;
+    border: 1px solid #e5e9ef;
+    border-radius: 5px;
+    background: #f8f9fa;
+    font-size: 0.82rem;
+}
+#matrix #mxWrap {
+    position: relative;
+    width: 100%;
+    max-height: 68vh;
+    overflow: auto;
+    border: 1px solid #d7dde5;
+    border-radius: 7px;
+    background: #fff;
+    scrollbar-width: thin;
+    scrollbar-color: #b8c2ce #f1f3f5;
+}
+#matrix .mx-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.72rem;
+}
+#matrix .mx-table td {
+    min-width: 54px;
+    padding: 5px 8px;
+    border-right: 1px solid #e7ebf0;
+    border-bottom: 1px solid #e7ebf0;
+    background: #fff;
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+#matrix .mx-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 6px 5px;
+    border-right: 1px solid #d8dee7;
+    border-bottom: 2px solid #cbd3dd;
+    background: #edf1f5;
+    color: #344054;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: center;
+    vertical-align: bottom;
+    cursor: pointer;
+    box-shadow: 0 2px 3px rgba(15, 23, 42, 0.06);
+}
+#matrix .mx-table thead th.mx-ch {
+    min-width: 38px;
+    padding: 7px 5px;
+}
+#matrix .mx-table thead th.mx-ch span {
+    display: inline-block;
+    max-height: 170px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    overflow: hidden;
+    line-height: 1.2;
+}
+#matrix .mx-table .mx-rh {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    width: max-content;
+    min-width: max-content;
+    padding: 7px 16px;
+    border-right: 2px solid #cbd3dd;
+    border-bottom: 1px solid #e2e7ed;
+    background: #f1f4f8;
+    color: #344054;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 0.73rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+#matrix .mx-table thead th.mx-corner {
+    left: 0;
+    z-index: 7;
+    min-width: max-content;
+    padding: 7px 16px;
+    background: #e3e9f0;
+    text-align: left;
+    cursor: default;
+}
+#matrix .mx-table tbody tr:nth-child(even) td {
+    background-color: #fafbfd;
+}
+#matrix .mx-table tbody tr:hover td,
+#matrix .mx-table tbody tr:hover .mx-rh {
+    filter: brightness(0.97);
+}
+#matrix .mx-table .mx-dim {
+    opacity: 0.2;
+}
+#matrix .mx-table .mx-na {
+    color: #9aa4b2;
+    background: #f4f6f8 !important;
+}
+#matrix .mx-table td.mx-hl,
+#matrix .mx-table th.mx-hl {
+    background: #fff3bf !important;
+    color: #202938 !important;
+}
+#matrix .mx-table td.mx-hl-h {
+    background: #ffd45c !important;
+    color: #202938 !important;
+    font-weight: 700;
+    outline: 2px solid #e0a800;
+    outline-offset: -2px;
+    opacity: 1;
+}
+#matrix .mx-table th.mx-hl {
+    box-shadow: inset 0 0 0 2px #f0b429;
+}
+#matrix .mx-km {
+    color: #0d6efd;
+    font-weight: 700;
+}
+@media (max-width: 768px) {
+    #matrix.tab-pane.show.active {
+        height: calc(100vh - var(--crm-topbar-h, 52px) - 10px);
+        max-height: calc(100vh - var(--crm-topbar-h, 52px) - 10px);
+    }
+    #matrix .mx-bar {
+        gap: 6px;
+    }
+    #matrix .mx-bar input {
+        max-width: 42vw;
+    }
+    #matrix .mx-table .mx-rh,
+#matrix .mx-table thead th.mx-corner {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+/* Матрица: контрастная перекрёстная подсветка выбранной ячейки и её заголовков */
+#matrix #mxTable td.mx-hl,
+#matrix #mxTable th.mx-hl {
+    background: #dbeafe !important;
+    color: #123b70 !important;
+    opacity: 1 !important;
+}
+#matrix #mxTable thead th.mx-hl-colhead {
+    background: #2563eb !important;
+    color: #fff !important;
+    box-shadow: inset 0 0 0 3px #1d4ed8, 0 2px 8px rgba(37, 99, 235, .28) !important;
+    opacity: 1 !important;
+}
+#matrix #mxTable tbody th.mx-hl-rowhead {
+    background: #2563eb !important;
+    color: #fff !important;
+    box-shadow: inset 0 0 0 3px #1d4ed8 !important;
+    opacity: 1 !important;
+}
+#matrix #mxTable td.mx-hl-h {
+    position: relative;
+    z-index: 2;
+    background: #f59e0b !important;
+    color: #111827 !important;
+    font-weight: 800 !important;
+    outline: 3px solid #b45309 !important;
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 2px #fff7ed !important;
+    opacity: 1 !important;
+}
+/* Слепки плана перевозок */
+#cardPlan .snapshot-save-btn {
+    white-space: nowrap;
+}
+#cardPlan .snapshot-dropdown {
+    display: inline-flex;
+}
+#cardPlan .snapshot-dropdown-menu {
+    min-width: 290px;
+    max-width: min(390px, 90vw);
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 6px;
+    z-index: 1080;
+}
+#cardPlan .snapshot-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 6px;
+    border-radius: 6px;
+}
+#cardPlan .snapshot-item:hover {
+    background: #f1f5f9;
+}
+#cardPlan .snapshot-main {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+#cardPlan .snapshot-label {
+    max-width: 100%;
+    overflow: hidden;
+    color: #1f2937;
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#cardPlan .snapshot-meta {
+    color: #64748b;
+    font-size: 10px;
+}
+#cardPlan .snapshot-del {
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #dc3545;
+    cursor: pointer;
+}
+#cardPlan .snapshot-del:hover {
+    background: #fee2e2;
+}
+#cardPlan .snapshot-storage-warning {
+    margin: 2px 4px 7px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 10px;
+}
+#cardPlan .snapshot-empty {
+    color: #64748b;
+    font-size: 12px;
+}
+#cardPlan .snapshot-refresh {
+    font-size: 11px;
+}
+.card-header.snapshot-header-centered {
+    position: relative !important;
+}
+.snapshot-view-badge {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: calc(100% - 180px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+    padding: 3px 7px;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+@media (max-width: 900px) {
+    .snapshot-view-badge {
+        max-width: calc(100% - 120px);
+        font-size: 9px;
+    }
+    #cardPlan .snapshot-save-btn span,
+#cardPlan #loadPlanSnapshotBtn span {
+        display: none;
+    }
+}
+/* ==============================================
+🦠 ЯЧЕЙКА «БОЛЕЗНИ» В ТАБЛИЦЕ ФЕРМ
+============================================== */
+.farm-diseases-cell {
+    font-size: 0.5rem;
+    line-height: 1.1;
+    vertical-align: middle;
+    background-color: #fafbfc;
+    border-left: 2px solid #e9ecef !important;
+    padding: 2px 4px !important;
+    min-width: 120px;
+    max-width: 160px;
+}
+.farm-diseases-cell .disease-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0;
+    font-size: 0.5rem;
+    line-height: 1.15;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+.farm-diseases-cell .disease-label {
+    color: #1565c0;
+    /* названия болезней СИНИМ */
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+    min-width: 24px;
+}
+.farm-diseases-cell .disease-value {
+    font-size: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.farm-diseases-cell .disease-empty {
+    font-size: 0.5rem;
+    color: #adb5bd;
+}
+/* Карантин — лёгкая фиолетовая плашка слева */
+.farm-diseases-cell .disease-line:has(.disease-value[style*="#6f42c1"]) {
+    background: linear-gradient(90deg, rgba(111,66,193,0.08), transparent);
+    border-left: 2px solid #6f42c1;
+    padding-left: 3px;
+    margin-left: -4px;
+}
+/* Вн. эпиз-очаг И Резервация — красная плашка (обе = 4-я группа по болезням) */
+.farm-diseases-cell .disease-line:has(.disease-value[style*="#dc3545"]) {
+    background: linear-gradient(90deg, rgba(220,53,69,0.07), transparent);
+    border-left: 2px solid #dc3545;
+    padding-left: 3px;
+    margin-left: -4px;
+}
